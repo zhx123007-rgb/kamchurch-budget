@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>교회 예산 관리 시스템 v4.1</title>
+<title>교회 예산 관리 시스템 v4.2</title>
 <!-- SheetJS for Excel handling -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -357,6 +357,7 @@ body {
 .status-pending-leader { background: #fff3cd; color: #856404; }
 .status-pending-minister { background: #e2d9f3; color: #4a2c7a; }
 .status-pending-finance { background: #d1ecf1; color: #0c5460; }
+.status-pending-chair { background: #e2d9f3; color: #432874; }
 .status-approved { background: #d4edda; color: #155724; }
 .status-rejected { background: #f8d7da; color: #721c24; }
 .status-cancelled { background: #e2e3e5; color: #383d41; }
@@ -1544,7 +1545,7 @@ document.dispatchEvent(new Event('firebase-ready'));
     <div class="login-box">
         <div class="logo">⛪</div>
         <h1 class="login-title">교회 예산 관리 시스템</h1>
-        <p class="login-subtitle">v4.1 - Firebase 백엔드 (실시간)</p>
+        <p class="login-subtitle">v4.2 - Firebase 백엔드 (실시간)</p>
 
         <div id="loginForm">
             <div class="form-group">
@@ -1591,7 +1592,7 @@ document.dispatchEvent(new Event('firebase-ready'));
                 <p style="font-size:11px;color:#7f8c8d;margin:4px 0">기존 계정:</p>
                 <p><strong>member@test.com</strong> - 예배위원회 부서원</p>
                 <p><strong>leader@test.com</strong> - 예배위원회 부서장</p>
-                <p><strong>finance@test.com</strong> - 재정 담당자</p>
+                <p><strong>finance@test.com</strong> - 재정부장</p>
                 <p><strong>chair@test.com</strong> - 재정위원장</p>
                 <p><strong>admin@test.com</strong> - 관리자</p>
             </div>
@@ -1622,7 +1623,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 <div id="mainApp" class="main-app">
     <div class="header">
         <div class="header-left">
-            <h1>⛪ 교회 예산 관리 시스템 <span style="font-size:14px;color:#667eea">v4.1</span></h1>
+            <h1>⛪ 교회 예산 관리 시스템 <span style="font-size:14px;color:#667eea">v4.2</span></h1>
             <p id="currentUserInfo"></p>
         </div>
         <div class="header-right">
@@ -2156,7 +2157,7 @@ document.dispatchEvent(new Event('firebase-ready'));
                             <option value="member">부서원</option>
                             <option value="leader">부서장</option>
                             <option value="minister">교역자</option>
-                            <option value="finance">재정 담당자</option>
+                            <option value="finance">재정부장</option>
                             <option value="financeChair">재정위원장</option>
                             <option value="admin">관리자</option>
                         </select>
@@ -2320,6 +2321,9 @@ let editingRequestId = null;  // v3: 수정 중인 신청
 // ============================================
 // 🌐 v3.8: Apps Script API 연동
 // ============================================
+// v4.2: 재정위원회 부서 ID — 자체 신청은 재정위원장이 바로 종결
+const FINANCE_DEPT_ID = 'finance_com';
+
 const API_CONFIG = {
     // v4.0: Firebase 백엔드 사용 (Apps Script 대체)
     // fetchAPI가 window.fb(Firestore/Auth)로 직접 통신함
@@ -2481,6 +2485,8 @@ async function fetchAPI(action, params = {}) {
             const d = params.data;
             const now = new Date().toISOString();
             const cu = currentUser;
+            // v4.2: 재정위원회 신청은 재정부장이 올리고 재정위원장이 종결
+            const isFinanceDept = cu.department === FINANCE_DEPT_ID;
             const newReq = {
                 department: cu.department,
                 category: d.category,
@@ -2492,13 +2498,17 @@ async function fetchAPI(action, params = {}) {
                 requestedBy: cu.id,
                 requestedByName: cu.name,
                 requestDate: now,
-                status: 'pending-leader',
+                status: isFinanceDept ? 'pending-chair' : 'pending-leader',
                 leaderApproval: null,
                 ministerApproval: null,
-                financeApproval: null,
+                financeApproval: isFinanceDept
+                    ? { approvedBy: cu.name, approvedDate: now, note: '재정위원회 자체 신청' }
+                    : null,
+                chairApproval: null,
                 rejectReason: null,
                 cancelReason: null,
-                history: [{ action:'created', by:cu.name, byId:cu.id, date:now, details:'신청 생성' }]
+                history: [{ action:'created', by:cu.name, byId:cu.id, date:now,
+                    details: isFinanceDept ? '신청 생성 (재정위원장 결재 대기)' : '신청 생성' }]
             };
             const ref = await addDoc(collection(db, 'requests'), newReq);
             return { success: true, id: ref.id };
@@ -2542,12 +2552,23 @@ async function fetchAPI(action, params = {}) {
                 });
                 return { success:true, newStatus:'pending-finance' };
             }
-            if ((cu.role === 'finance' || cu.role === 'financeChair' || cu.role === 'admin')
-                && r.status === 'pending-finance') {
-                history.push({ action:'approved', by:cu.name, byId:cu.id, date:now, details:'재정 최종 승인' });
+            // v4.2: 재정부장 검토 → 재정위원장에게 전달
+            if ((cu.role === 'finance' || cu.role === 'admin') && r.status === 'pending-finance') {
+                history.push({ action:'approved', by:cu.name, byId:cu.id, date:now,
+                    details:'재정부장 승인 (재정위원장에게 전달)' });
+                await updateDoc(ref, {
+                    status: 'pending-chair',
+                    financeApproval: { approvedBy: cu.name, approvedDate: now },
+                    history
+                });
+                return { success:true, newStatus:'pending-chair' };
+            }
+            // v4.2: 재정위원장 최종 승인
+            if ((cu.role === 'financeChair' || cu.role === 'admin') && r.status === 'pending-chair') {
+                history.push({ action:'approved', by:cu.name, byId:cu.id, date:now, details:'재정위원장 최종 승인' });
                 await updateDoc(ref, {
                     status: 'approved',
-                    financeApproval: { approvedBy: cu.name, approvedDate: now },
+                    chairApproval: { approvedBy: cu.name, approvedDate: now },
                     history
                 });
                 return { success:true, newStatus:'approved' };
@@ -3043,7 +3064,7 @@ const ROLE_NAMES = {
     member: '부서원',
     leader: '부서장',
     minister: '교역자',
-    finance: '재정 담당자',
+    finance: '재정부장',
     financeChair: '재정위원장',
     admin: '관리자'
 };
@@ -3493,11 +3514,36 @@ function formatMoney(amount) {
     return '₩' + amount.toLocaleString();
 }
 
+/**
+ * v4.2: 교역자 조회 범위
+ *  viewScope 'all' → 교회 전체 (담임목사)
+ *  viewScope 'own' → 담당 부서만 (그 외 교역자)
+ * 반환 null = 전체 조회, 배열 = 그 부서들만
+ */
+function getVisibleDepartments(user) {
+    if (!user) return [];
+    if (user.role === 'minister') {
+        return (user.viewScope === 'all') ? null : getMinisterDepartments(user);
+    }
+    if (['finance', 'financeChair', 'admin'].includes(user.role)) return null;
+    return user.department ? [user.department] : [];
+}
+
+function canSeeWholeChurch(user) {
+    return getVisibleDepartments(user) === null;
+}
+
+// v4.2: 진행 중(결재 대기) 상태 판별 — 단계가 늘어도 안전하게
+function isPendingStatus(status) {
+    return String(status || '').startsWith('pending');
+}
+
 function getStatusText(status) {
     const map = {
         'pending-leader': '부서장 검토 중',
         'pending-minister': '교역자 검토 중',
-        'pending-finance': '재정 검토 중',
+        'pending-finance': '재정부장 검토 중',
+        'pending-chair': '재정위원장 검토 중',
         'approved': '승인 완료',
         'rejected': '반려됨',
         'cancelled': '취소됨'
@@ -3540,7 +3586,7 @@ function getBudgetStatus(departmentId, categoryId) {
         .reduce((sum, r) => sum + r.amount, 0);
     
     const pending = deptRequests
-        .filter(r => r.status === 'pending-leader' || r.status === 'pending-minister' || r.status === 'pending-finance')
+        .filter(r => isPendingStatus(r.status))
         .reduce((sum, r) => sum + r.amount, 0);
     
     const available = totalBudget - approved - pending;
@@ -3568,7 +3614,7 @@ function getDepartmentBudgetSummary(departmentId) {
         .filter(r => r.status === 'approved')
         .reduce((sum, r) => sum + r.amount, 0);
     const pending = deptRequests
-        .filter(r => r.status === 'pending-leader' || r.status === 'pending-minister' || r.status === 'pending-finance')
+        .filter(r => isPendingStatus(r.status))
         .reduce((sum, r) => sum + r.amount, 0);
     const available = totalBudget - approved - pending;
     
@@ -3874,7 +3920,7 @@ async function showMainApp() {
 function renderSidebarBudget() {
     const card = document.getElementById('sidebarBudgetCard');
     
-    if (['financeChair', 'admin', 'finance'].includes(currentUser.role)) {
+    if (canSeeWholeChurch(currentUser)) {
         // 전체 예산 표시
         const allDepts = getAllDepartmentsSummary();
         const totalBudget = allDepts.reduce((s, d) => s + d.totalBudget, 0);
@@ -4047,7 +4093,7 @@ function renderDashboard() {
             </div>
             <div class="stat-card info clickable" onclick="goToDeptRequestsWithFilter('pending-finance')">
                 <span class="stat-arrow">→</span>
-                <div class="stat-number">${deptRequests.filter(r => r.status === 'pending-finance').length}</div>
+                <div class="stat-number">${deptRequests.filter(r => r.status === 'pending-finance' || r.status === 'pending-chair').length}</div>
                 <div class="stat-label">재정 검토 중</div>
             </div>
             <div class="stat-card success clickable" onclick="goToDeptRequestsWithFilter('approved')">
@@ -4070,8 +4116,8 @@ function renderDashboard() {
             '<div class="empty-state"><div class="empty-icon">📋</div><p>신청 내역이 없습니다</p></div>';
 
     } else if (currentUser.role === 'finance') {
-        // 재정 담당자 대시보드
-        subtitle.textContent = `재정 담당자 대시보드 - 전체 부서 관리`;
+        // 재정부장 대시보드
+        subtitle.textContent = `재정부장 대시보드 - 전체 부서 관리`;
         const pending = requests.filter(r => r.status === 'pending-finance').length;
         const totalApproved = requests.filter(r => r.status === 'approved').length;
         
@@ -4112,8 +4158,54 @@ function renderDashboard() {
             recentList.map(r => renderRequestCard(r, false)).join('') :
             '<div class="empty-state"><div class="empty-icon">✅</div><p>대기 중인 신청이 없습니다</p></div>';
 
+    } else if (currentUser.role === 'minister' && !canSeeWholeChurch(currentUser)) {
+        // v4.2: 담당 부서만 보는 교역자 대시보드
+        const myDepts = getMinisterDepartments(currentUser);
+        const myReqs = requests.filter(r => myDepts.includes(r.department));
+        const waiting = myReqs.filter(r => r.status === 'pending-minister');
+        const deptNames = myDepts.map(d => getDepartmentName(d)).join(', ');
+        subtitle.textContent = `교역자 대시보드 - ${deptNames || '담당 부서 미배정'}`;
+
+        const myBudget = myDepts.reduce((acc, d) => {
+            const b = getDepartmentBudgetSummary(d);
+            acc.total += b.totalBudget; acc.approved += b.approved; acc.pending += b.pending;
+            return acc;
+        }, { total: 0, approved: 0, pending: 0 });
+
+        statsGrid.innerHTML = `
+            <div class="stat-card warning clickable" onclick="goToApproval()">
+                <span class="stat-arrow">→</span>
+                <div class="stat-number">${waiting.length}</div>
+                <div class="stat-label">내 결재 대기</div>
+                <div class="stat-sub">${waiting.length > 0 ? '⚠️ 검토 필요' : '없음'}</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-number">${formatMoney(myBudget.total)}</div>
+                <div class="stat-label">담당 부서 예산</div>
+                <div class="stat-sub">${myDepts.length}개 부서</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-number">${formatMoney(myBudget.approved)}</div>
+                <div class="stat-label">승인 완료</div>
+                <div class="stat-sub">${myBudget.total > 0 ? ((myBudget.approved/myBudget.total)*100).toFixed(1) : 0}% 집행</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">${formatMoney(myBudget.total - myBudget.approved - myBudget.pending)}</div>
+                <div class="stat-label">잔여 예산</div>
+            </div>
+        `;
+
+        budgetSection.innerHTML = myDepts.length
+            ? myDepts.map(d => renderDepartmentBudgetOverview(d)).join('')
+            : '<div class="empty-state"><div class="empty-icon">🗂️</div><p>담당 부서가 배정되지 않았습니다</p></div>';
+
+        const recentList = (waiting.length ? waiting : myReqs).slice(0, 5);
+        recent.innerHTML = recentList.length
+            ? recentList.map(r => renderRequestCard(r, false)).join('')
+            : '<div class="empty-state"><div class="empty-icon">✅</div><p>대기 중인 신청이 없습니다</p></div>';
+
     } else {
-        // 재정위원장 / 관리자 대시보드
+        // 재정위원장 / 담임목사 / 관리자 대시보드
         subtitle.textContent = `${ROLE_NAMES[currentUser.role]} 대시보드 - 전체 현황`;
         
         const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
@@ -4356,7 +4448,7 @@ function calculateUsedForItem(code) {
     // 해당 사업 코드로 신청된 금액 합계 (승인 + 검토 중)
     const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
     const used = requests
-        .filter(r => r.businessCode === code && (r.status === 'approved' || r.status === 'pending' || r.status === 'pending-finance'))
+        .filter(r => r.businessCode === code && (r.status === 'approved' || isPendingStatus(r.status)))
         .reduce((sum, r) => sum + (r.amount || 0), 0);
     return used;
 }
@@ -4582,7 +4674,7 @@ function renderRequests() {
     let filtered = baseRequests;
     if (currentFilter === 'pending') filtered = baseRequests.filter(r => r.status.startsWith('pending'));
     else if (currentFilter === 'pending-leader') filtered = baseRequests.filter(r => r.status === 'pending-leader');
-    else if (currentFilter === 'pending-finance') filtered = baseRequests.filter(r => r.status === 'pending-finance');
+    else if (currentFilter === 'pending-finance') filtered = baseRequests.filter(r => r.status === 'pending-finance' || r.status === 'pending-chair');
     else if (currentFilter === 'approved') filtered = baseRequests.filter(r => r.status === 'approved');
     else if (currentFilter === 'rejected') filtered = baseRequests.filter(r => r.status === 'rejected');
     else if (currentFilter === 'cancelled') filtered = baseRequests.filter(r => r.status === 'cancelled');
@@ -4750,9 +4842,9 @@ function canEditRequest(request) {
         request.department === currentUser.department && 
         request.status === 'pending-leader') return true;
     
-    // 재정 담당자/위원장: 재정 검토 중 수정 가능
-    if ((currentUser.role === 'finance' || currentUser.role === 'financeChair') && 
-        request.status === 'pending-finance') return true;
+    // 재정부장: 재정부장 검토 중 / 재정위원장: 재정위원장 검토 중
+    if (currentUser.role === 'finance' && request.status === 'pending-finance') return true;
+    if (currentUser.role === 'financeChair' && request.status === 'pending-chair') return true;
     
     // 관리자: 모든 진행 중 건 수정 가능
     if (currentUser.role === 'admin' && request.status.startsWith('pending')) return true;
@@ -4781,9 +4873,15 @@ function renderApproval() {
         );
         const deptNames = myDepts.map(d => getDepartmentName(d)).join(', ');
         subtitle.textContent = `교역자 검토 - ${deptNames || '담당 부서'}`;
-    } else if (currentUser.role === 'finance' || currentUser.role === 'financeChair') {
+    } else if (currentUser.role === 'finance') {
         filtered = requests.filter(r => r.status === 'pending-finance');
-        subtitle.textContent = '재정 부서 최종 검토 (전 부서)';
+        subtitle.textContent = '재정부장 검토 (전 부서)';
+    } else if (currentUser.role === 'financeChair') {
+        filtered = requests.filter(r => r.status === 'pending-chair');
+        subtitle.textContent = '재정위원장 최종 결재 (전 부서)';
+    } else if (currentUser.role === 'admin') {
+        filtered = requests.filter(r => String(r.status || '').startsWith('pending'));
+        subtitle.textContent = '전체 진행 중 신청 (관리자)';
     }
 
     const list = document.getElementById('approvalList');
@@ -4832,7 +4930,9 @@ function renderApprovalCard(request) {
             ? '승인 → 교역자에게' 
             : '승인 → 재정부서로';
     } else if (currentUser.role === 'minister') {
-        approveBtnText = '승인 → 재정부서로';
+        approveBtnText = '승인 → 재정부장에게';
+    } else if (currentUser.role === 'finance') {
+        approveBtnText = '승인 → 재정위원장에게';
     } else {
         approveBtnText = '최종 승인';
     }
@@ -4903,11 +5003,13 @@ async function approveRequest(id) {
             await refreshFromSheet();
             
             const newStatus = apiResult.newStatus;
-            if (newStatus === 'pending-finance') {
-                showNotification('승인 완료! 재정 부서로 전달되었습니다.', 'success');
-            } else if (newStatus === 'approved') {
-                showNotification('최종 승인되었습니다!', 'success');
-            }
+            const NEXT_MSG = {
+                'pending-minister': '승인 완료! 교역자에게 전달되었습니다.',
+                'pending-finance':  '승인 완료! 재정부장에게 전달되었습니다.',
+                'pending-chair':    '승인 완료! 재정위원장에게 전달되었습니다.',
+                'approved':         '최종 승인되었습니다!'
+            };
+            showNotification(NEXT_MSG[newStatus] || '승인 처리되었습니다.', 'success');
             
             renderSidebarBudget();
             renderApproval();
@@ -5253,13 +5355,20 @@ function renderBudgetStatus() {
     const content = document.getElementById('budgetStatusContent');
 
     // 부서원/부서장은 자기 부서만 (기존 방식 유지)
-    if (currentUser.role === 'member' || currentUser.role === 'leader') {
-        subtitle.textContent = `${getDepartmentName(currentUser.department)} 예산 상세 현황`;
-        content.innerHTML = renderDetailedDepartmentStatus(currentUser.department);
-    } else {
-        // v3.4: 재정/재정위원장/관리자 - 통합 매트릭스 뷰
+    const scope = getVisibleDepartments(currentUser);
+
+    if (scope === null) {
+        // 전체 조회 권한 — 통합 매트릭스 뷰
         subtitle.textContent = '전 부서 통합 예산 현황';
         content.innerHTML = renderIntegratedBudgetView();
+    } else if (scope.length <= 1) {
+        const dept = scope[0] || currentUser.department;
+        subtitle.textContent = `${getDepartmentName(dept)} 예산 상세 현황`;
+        content.innerHTML = renderDetailedDepartmentStatus(dept);
+    } else {
+        // v4.2: 여러 부서를 담당하는 교역자
+        subtitle.textContent = `담당 부서 예산 현황 (${scope.length}개)`;
+        content.innerHTML = scope.map(d => renderDetailedDepartmentStatus(d)).join('');
     }
 }
 
@@ -5839,12 +5948,20 @@ function showDetailModal(id) {
     const canRequestCancel = request.status === 'approved' && isMine;
     
     // 승인 권한 체크
-    const canApproveAsLeader = currentUser.role === 'leader' && 
-                                request.department === currentUser.department && 
+    const canApproveAsLeader = currentUser.role === 'leader' &&
+                                request.department === currentUser.department &&
                                 request.status === 'pending-leader';
-    const canApproveAsFinance = (currentUser.role === 'finance' || currentUser.role === 'financeChair') && 
-                                 request.status === 'pending-finance';
-    const canApprove = canApproveAsLeader || canApproveAsFinance;
+    const canApproveAsMinister = currentUser.role === 'minister' &&
+                                getMinisterDepartments(currentUser).includes(request.department) &&
+                                request.status === 'pending-minister';
+    const canApproveAsFinance = currentUser.role === 'finance' &&
+                                request.status === 'pending-finance';
+    const canApproveAsChair = currentUser.role === 'financeChair' &&
+                                request.status === 'pending-chair';
+    const canApproveAsAdmin = currentUser.role === 'admin' &&
+                                String(request.status || '').startsWith('pending');
+    const canApprove = canApproveAsLeader || canApproveAsMinister ||
+                       canApproveAsFinance || canApproveAsChair || canApproveAsAdmin;
     
     // 처리 이력 HTML
     let historyHtml = '';
@@ -8418,7 +8535,7 @@ async function checkBackendStatus() {
     if (!statusEl) return;
     
     if (API_CONFIG.URL === 'FIREBASE_BACKEND') {
-        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.1)' : '⏳ Firebase 연결 중…';
+        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.2)' : '⏳ Firebase 연결 중…';
         statusEl.style.color = window.fbReady ? '#27ae60' : '#f39c12';
         return;
     }
