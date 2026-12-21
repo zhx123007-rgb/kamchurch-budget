@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>교회 예산 관리 시스템 v4.2</title>
+<title>교회 예산 관리 시스템 v4.2.1</title>
 <!-- SheetJS for Excel handling -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -1545,7 +1545,7 @@ document.dispatchEvent(new Event('firebase-ready'));
     <div class="login-box">
         <div class="logo">⛪</div>
         <h1 class="login-title">교회 예산 관리 시스템</h1>
-        <p class="login-subtitle">v4.2 - Firebase 백엔드 (실시간)</p>
+        <p class="login-subtitle">v4.2.1 - Firebase 백엔드 (실시간)</p>
 
         <div id="loginForm">
             <div class="form-group">
@@ -1623,7 +1623,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 <div id="mainApp" class="main-app">
     <div class="header">
         <div class="header-left">
-            <h1>⛪ 교회 예산 관리 시스템 <span style="font-size:14px;color:#667eea">v4.2</span></h1>
+            <h1>⛪ 교회 예산 관리 시스템 <span style="font-size:14px;color:#667eea">v4.2.1</span></h1>
             <p id="currentUserInfo"></p>
         </div>
         <div class="header-right">
@@ -1782,7 +1782,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 
                     <div style="display: flex; gap: 10px;">
                         <button type="button" class="btn btn-secondary" onclick="showDashboard()">취소</button>
-                        <button type="submit" class="btn btn-primary">부서장에게 제출</button>
+                        <button type="submit" class="btn btn-primary" id="requestSubmitBtn">부서장에게 제출</button>
                     </div>
                 </form>
             </div>
@@ -2458,6 +2458,7 @@ async function fetchAPI(action, params = {}) {
                 phone: profile.phone || '',
                 kakaoPhone: profile.kakaoPhone || profile.phone || '',
                 position: profile.position || '',
+                viewScope: profile.viewScope || null,   // v4.2.1: 교역자 조회 범위
                 firstLogin: profile.firstLogin || false,
                 token: uid  // Firebase는 uid를 토큰처럼 사용
             };
@@ -2790,6 +2791,15 @@ async function syncMasterData() {
 }
 
 /** 부서·세목 <select> 옵션을 현재 마스터로 다시 채운다 (v4.1) */
+// v4.2.1: 재정위원회 신청은 부서장·교역자 단계 없이 재정위원장에게 바로 간다
+function updateSubmitButtonLabel() {
+    const btn = document.getElementById('requestSubmitBtn');
+    if (!btn || !currentUser) return;
+    btn.textContent = (currentUser.department === FINANCE_DEPT_ID)
+        ? '재정위원장에게 제출'
+        : '부서장에게 제출';
+}
+
 function refreshMasterSelects() {
     const fill = (id, rows) => {
         const el = document.getElementById(id);
@@ -3977,6 +3987,7 @@ async function showDashboard() {
 function showNewRequest() {
     switchView('newRequestView');
     document.querySelector('[data-view="new-request"]').classList.add('active');
+    updateSubmitButtonLabel();   // v4.2.1
     document.getElementById('budgetRequestForm').reset();
     document.getElementById('budgetStatusDisplay').innerHTML = '';
     document.getElementById('amountWarning').innerHTML = '';
@@ -8535,7 +8546,7 @@ async function checkBackendStatus() {
     if (!statusEl) return;
     
     if (API_CONFIG.URL === 'FIREBASE_BACKEND') {
-        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.2)' : '⏳ Firebase 연결 중…';
+        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.2.1)' : '⏳ Firebase 연결 중…';
         statusEl.style.color = window.fbReady ? '#27ae60' : '#f39c12';
         return;
     }
