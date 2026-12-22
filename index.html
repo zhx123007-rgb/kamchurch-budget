@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>교회 예산 관리 시스템 v4.2.1</title>
+<!-- PWA: 홈 화면 설치 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00A859">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="육사교회 예산">
+<meta name="mobile-web-app-capable" content="yes">
+<title>교회 예산 관리 시스템 v4.2.5</title>
 <!-- SheetJS for Excel handling -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -11,7 +19,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     min-height: 100vh;
     padding: 20px;
     color: #2c3e50;
@@ -36,7 +44,11 @@ body {
     max-width: 450px;
 }
 
-.logo { text-align: center; font-size: 60px; margin-bottom: 20px; }
+.logo { text-align: center; margin-bottom: 20px; }
+.logo img { width: 84px; height: 84px; border-radius: 50%; display: inline-block;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+.brand-mark { width: 30px; height: 30px; border-radius: 50%; vertical-align: -7px;
+              margin-right: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
 .login-title { text-align: center; font-size: 24px; font-weight: bold; color: #2c3e50; margin-bottom: 10px; }
 .login-subtitle { text-align: center; color: #7f8c8d; margin-bottom: 30px; }
 
@@ -57,7 +69,7 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #0C8B4E;
 }
 .form-group textarea { resize: vertical; min-height: 100px; }
 
@@ -71,7 +83,7 @@ body {
     cursor: pointer;
     transition: all 0.3s;
 }
-.btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.btn-primary { background: linear-gradient(135deg, #00A859 0%, #046B3C 100%); color: white; }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3); }
 .btn-secondary { background: #95a5a6; color: white; }
 .btn-success { background: #27ae60; color: white; }
@@ -80,7 +92,7 @@ body {
 .btn-info { background: #3498db; color: white; }
 
 .link-button { text-align: center; margin-top: 20px; color: #7f8c8d; font-size: 14px; }
-.link-button a { color: #667eea; text-decoration: none; font-weight: 600; cursor: pointer; }
+.link-button a { color: #0C8B4E; text-decoration: none; font-weight: 600; cursor: pointer; }
 
 .test-accounts {
     margin-top: 30px;
@@ -89,7 +101,7 @@ body {
     border-radius: 10px;
     font-size: 12px;
 }
-.test-accounts h4 { color: #667eea; margin-bottom: 10px; }
+.test-accounts h4 { color: #0C8B4E; margin-bottom: 10px; }
 .test-accounts p { margin: 5px 0; color: #555; line-height: 1.5; }
 .test-accounts strong { color: #2c3e50; }
 
@@ -113,7 +125,7 @@ body {
 .header-right { display: flex; gap: 10px; align-items: center; }
 
 .user-badge {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
     padding: 8px 16px;
     border-radius: 25px;
@@ -163,7 +175,7 @@ body {
 }
 
 .budget-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
     padding: 20px;
     border-radius: 12px;
@@ -194,7 +206,7 @@ body {
 }
 .menu-item:hover { background: #f8f9fa; }
 .menu-item.active {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
 }
 .menu-icon { font-size: 18px; }
@@ -229,7 +241,7 @@ body {
     background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
     padding: 20px;
     border-radius: 12px;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #0C8B4E;
 }
 .stat-card.warning { border-left-color: #f39c12; }
 .stat-card.success { border-left-color: #27ae60; }
@@ -251,7 +263,7 @@ body {
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
 }
 .stat-card.clickable:hover .stat-number {
-    color: #667eea;
+    color: #0C8B4E;
 }
 .stat-card.clickable .stat-arrow {
     position: absolute;
@@ -278,7 +290,7 @@ body {
     left: 0;
     height: 2px;
     width: 0;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    background: linear-gradient(90deg, #0C8B4E, #046B3C);
     transition: width 0.3s ease;
 }
 .stat-card.clickable:hover::after {
@@ -320,7 +332,7 @@ body {
 }
 .category-progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    background: linear-gradient(90deg, #0C8B4E, #046B3C);
     transition: width 0.3s;
 }
 .category-progress-bar.warning { background: linear-gradient(90deg, #f39c12, #e67e22); }
@@ -332,7 +344,7 @@ body {
     padding: 20px;
     border-radius: 12px;
     margin-bottom: 15px;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #0C8B4E;
     transition: all 0.3s;
 }
 .request-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); transform: translateY(-2px); }
@@ -406,8 +418,8 @@ body {
     transition: all 0.3s;
     font-size: 14px;
 }
-.filter-tab.active { color: #667eea; border-bottom-color: #667eea; }
-.filter-tab:hover { color: #667eea; }
+.filter-tab.active { color: #0C8B4E; border-bottom-color: #0C8B4E; }
+.filter-tab:hover { color: #0C8B4E; }
 
 /* ===== 모달 ===== */
 .modal {
@@ -474,7 +486,7 @@ body {
     padding: 15px;
     border-radius: 10px;
     margin: 10px 0;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #0C8B4E;
 }
 .budget-status-box h4 {
     color: #2c3e50;
@@ -523,7 +535,7 @@ body {
     font-size: 14px;
 }
 .budget-plan-table th {
-    background: #667eea;
+    background: #0C8B4E;
     color: white;
     padding: 12px;
     text-align: left;
@@ -548,7 +560,7 @@ body {
     align-items: center;
     margin-bottom: 10px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #667eea;
+    border-bottom: 2px solid #0C8B4E;
 }
 .department-name {
     font-size: 18px;
@@ -557,7 +569,7 @@ body {
 }
 .department-total {
     font-size: 16px;
-    color: #667eea;
+    color: #0C8B4E;
     font-weight: 600;
 }
 
@@ -569,6 +581,79 @@ body {
     .header { flex-direction: column; align-items: flex-start; }
     .request-details { grid-template-columns: 1fr; }
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== v4.2.4: 휴대폰 레이아웃 ===== */
+@media (max-width: 640px) {
+    body { padding: 10px; }
+    .header { padding: 14px 16px; border-radius: 12px; gap: 10px; }
+    .header-left h1 { font-size: 17px; line-height: 1.35; }
+    .header-left p { font-size: 12px; }
+
+    /* 머리말 버튼이 한 글자씩 쪼개지던 문제 */
+    .header-right {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .header-right > * { flex: 0 0 auto; }
+    .user-badge, .role-badge, .btn-logout {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+    .notification-bell { flex: 0 0 auto; }
+
+    .content { gap: 14px; }
+    .main-content { padding: 18px 16px; border-radius: 12px; }
+    .sidebar { padding: 16px; border-radius: 12px; }
+    .content-title { font-size: 21px; }
+
+    /* 사이드바의 메뉴 목록은 하단 탭이 대신한다 */
+    .sidebar .menu-item, .sidebar hr, .sidebar .menu-divider { display: none !important; }
+
+    /* 하단 탭에 가리지 않도록 */
+    .main-app { padding-bottom: 76px; }
+}
+
+/* ===== v4.2.4: 하단 탭 ===== */
+.bottom-nav { display: none; }
+@media (max-width: 640px) {
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 900;
+        background: #fff;
+        border-top: 1px solid #e4e8ee;
+        box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav button {
+        flex: 1 1 0;
+        min-width: 0;
+        border: 0;
+        background: none;
+        padding: 8px 2px 7px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+        color: #7f8c8d;
+        font-family: inherit;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+    .bottom-nav button .bn-icon { font-size: 19px; line-height: 1; }
+    .bottom-nav button .bn-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+    .bottom-nav button.active { color: #0C8B4E; font-weight: 700; }
+    .bottom-nav button:focus-visible { outline: 2px solid #0C8B4E; outline-offset: -2px; }
 }
 
 .hidden { display: none !important; }
@@ -586,7 +671,7 @@ body {
     margin-bottom: 15px;
     font-size: 14px;
 }
-.info-display strong { color: #667eea; }
+.info-display strong { color: #0C8B4E; }
 
 /* ===== v3: 클릭 가능한 카드 ===== */
 .request-card.clickable {
@@ -621,7 +706,7 @@ body {
 }
 
 .matrix-table th {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
     padding: 12px 8px;
     text-align: center;
@@ -659,7 +744,7 @@ body {
     background: #f0f4ff;
     font-weight: bold;
     color: #2c3e50;
-    border-top: 2px solid #667eea;
+    border-top: 2px solid #0C8B4E;
 }
 
 .matrix-table tr.total-row td.dept-name {
@@ -670,12 +755,12 @@ body {
 .matrix-table td.total-col {
     background: #f0f4ff;
     font-weight: bold;
-    color: #667eea;
-    border-left: 2px solid #667eea;
+    color: #0C8B4E;
+    border-left: 2px solid #0C8B4E;
 }
 
 .matrix-table tr.total-row td.total-col {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
 }
 
@@ -764,7 +849,7 @@ body {
 
 .dept-toggle-icon {
     font-size: 16px;
-    color: #667eea;
+    color: #0C8B4E;
     transition: transform 0.3s;
     width: 20px;
     text-align: center;
@@ -850,7 +935,7 @@ body {
 
 .mini-progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, #667eea, #764ba2);
+    background: linear-gradient(90deg, #0C8B4E, #046B3C);
     transition: width 0.3s;
 }
 
@@ -887,7 +972,7 @@ body {
 
 .view-mode-toggle button.active {
     background: white;
-    color: #667eea;
+    color: #0C8B4E;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
@@ -960,7 +1045,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
 }
 .notification-dropdown-header h3 {
@@ -996,7 +1081,7 @@ body {
 }
 .notification-item.unread {
     background: #f0f4ff;
-    border-left: 3px solid #667eea;
+    border-left: 3px solid #0C8B4E;
 }
 .notification-item-header {
     display: flex;
@@ -1006,7 +1091,7 @@ body {
 .notification-item-type {
     font-size: 11px;
     font-weight: 600;
-    color: #667eea;
+    color: #0C8B4E;
     padding: 2px 8px;
     background: #f0f4ff;
     border-radius: 10px;
@@ -1052,7 +1137,7 @@ body {
     overflow: hidden;
     pointer-events: auto;
     animation: slideIn 0.3s ease-out;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #0C8B4E;
 }
 .toast.fadeout {
     animation: fadeOut 0.3s ease-out forwards;
@@ -1066,7 +1151,7 @@ body {
 }
 .toast-header {
     padding: 10px 14px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00A859 0%, #046B3C 100%);
     color: white;
     display: flex;
     align-items: center;
@@ -1120,7 +1205,7 @@ body {
     font-weight: 600;
 }
 .toast-actions .btn-detail {
-    background: #667eea;
+    background: #0C8B4E;
     color: white;
 }
 .toast-actions .btn-dismiss {
@@ -1242,7 +1327,7 @@ body {
     transition: 0.3s;
 }
 input:checked + .slider {
-    background: #667eea;
+    background: #0C8B4E;
 }
 input:checked + .slider:before {
     transform: translateX(20px);
@@ -1298,7 +1383,7 @@ input:checked + .slider:before {
     opacity: 1;
 }
 .request-card.clickable:hover {
-    border-left-color: #764ba2;
+    border-left-color: #046B3C;
     background: #f0f4ff;
 }
 
@@ -1320,7 +1405,7 @@ input:checked + .slider:before {
 .detail-section-title {
     font-size: 14px;
     font-weight: 600;
-    color: #667eea;
+    color: #0C8B4E;
     margin-bottom: 10px;
     display: flex;
     align-items: center;
@@ -1360,7 +1445,7 @@ input:checked + .slider:before {
     background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
     padding: 15px;
     border-radius: 10px;
-    border-left: 4px solid #667eea;
+    border-left: 4px solid #0C8B4E;
 }
 
 .detail-budget-row {
@@ -1404,9 +1489,9 @@ input:checked + .slider:before {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #667eea;
+    background: #0C8B4E;
     border: 2px solid white;
-    box-shadow: 0 0 0 1px #667eea;
+    box-shadow: 0 0 0 1px #0C8B4E;
 }
 
 .history-item.created::before { background: #3498db; box-shadow: 0 0 0 1px #3498db; }
@@ -1543,9 +1628,9 @@ document.dispatchEvent(new Event('firebase-ready'));
 <!-- ===== 로그인 화면 ===== -->
 <div id="loginScreen" class="login-screen">
     <div class="login-box">
-        <div class="logo">⛪</div>
+        <div class="logo"><img src="data:image/png;base64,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" alt="육사교회"></div>
         <h1 class="login-title">교회 예산 관리 시스템</h1>
-        <p class="login-subtitle">v4.2.1 - Firebase 백엔드 (실시간)</p>
+        <p class="login-subtitle">v4.2.5 - Firebase 백엔드 (실시간)</p>
 
         <div id="loginForm">
             <div class="form-group">
@@ -1574,28 +1659,11 @@ document.dispatchEvent(new Event('firebase-ready'));
             </button>
             
             <div style="text-align:center;margin-top:15px;font-size:12px;color:#7f8c8d">
-                <a onclick="showPolicyModal('terms')" style="color:#667eea;cursor:pointer;text-decoration:underline">이용약관</a>
+                <a onclick="showPolicyModal('terms')" style="color:#0C8B4E;cursor:pointer;text-decoration:underline">이용약관</a>
                 · 
-                <a onclick="showPolicyModal('privacy')" style="color:#667eea;cursor:pointer;text-decoration:underline">개인정보 처리방침</a>
+                <a onclick="showPolicyModal('privacy')" style="color:#0C8B4E;cursor:pointer;text-decoration:underline">개인정보 처리방침</a>
             </div>
 
-            <div class="test-accounts">
-                <h4>🧪 테스트 계정 (비밀번호: 123456)</h4>
-                <p style="font-size:11px;color:#4a2c7a;margin:4px 0"><strong>⭐ v3.9 교역자 결재:</strong></p>
-                <p><strong>cadet_minister@test.com</strong> - 생도위 교역자</p>
-                <p><strong>edu_minister@test.com</strong> - 교육위 교역자(여러 부서)</p>
-                <p style="font-size:11px;color:#27ae60;margin:4px 0"><strong>부서 계정:</strong></p>
-                <p><strong>manage_member@test.com</strong> - 관리위원회 부서원</p>
-                <p><strong>manage_leader@test.com</strong> - 관리위원회 부서장</p>
-                <p><strong>cadet_member@test.com</strong> - 생도위원회 부서원</p>
-                <p><strong>cadet_leader@test.com</strong> - 생도위원회 부서장</p>
-                <p style="font-size:11px;color:#7f8c8d;margin:4px 0">기존 계정:</p>
-                <p><strong>member@test.com</strong> - 예배위원회 부서원</p>
-                <p><strong>leader@test.com</strong> - 예배위원회 부서장</p>
-                <p><strong>finance@test.com</strong> - 재정부장</p>
-                <p><strong>chair@test.com</strong> - 재정위원장</p>
-                <p><strong>admin@test.com</strong> - 관리자</p>
-            </div>
             
             <div style="background:#fff3cd;color:#856404;padding:10px;border-radius:8px;margin-top:15px;font-size:11px;border-left:3px solid #f39c12">
                 ℹ️ <strong>관리자 등록제:</strong> 회원가입은 관리자가 일괄 등록합니다. 계정이 필요하시면 관리자에게 문의하세요.
@@ -1623,7 +1691,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 <div id="mainApp" class="main-app">
     <div class="header">
         <div class="header-left">
-            <h1>⛪ 교회 예산 관리 시스템 <span style="font-size:14px;color:#667eea">v4.2.1</span></h1>
+            <h1><img class="brand-mark" src="data:image/png;base64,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" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.2.5</span></h1>
             <p id="currentUserInfo"></p>
         </div>
         <div class="header-right">
@@ -1653,6 +1721,9 @@ document.dispatchEvent(new Event('firebase-ready'));
     
     <!-- v3.5: 토스트 컨테이너 -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- v4.2.4: 휴대폰 하단 탭 (사이드바 메뉴를 그대로 비춘다) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="주요 메뉴"></nav>
 
     <div class="content">
 
@@ -3917,11 +3988,67 @@ async function showMainApp() {
     }
 
     renderSidebarBudget();
-    
+    renderBottomNav();          // v4.2.4
+
     // v3.5: 알림 배지 초기 갱신
     updateNotificationBadge();
     
     showDashboard();
+}
+
+/**
+ * v4.2.4: 휴대폰 하단 탭
+ * 사이드바에서 현재 역할에 보이는 메뉴를 앞에서부터 최대 5개 가져온다.
+ * 메뉴가 늘거나 권한이 바뀌어도 따로 손댈 곳이 없다.
+ */
+const BOTTOM_NAV_MAX = 5;
+const BOTTOM_NAV_SHORT = {
+    '대시보드': '홈',
+    '새 예산 신청': '신청',
+    '내 신청 내역': '내 신청',
+    '승인 관리': '결재',
+    '예산 현황': '예산',
+    '예산 계획 관리': '계획',
+    '보고서 생성': '보고서',
+    '알림 설정': '알림',
+    '알림 이력': '알림 이력',
+    '마이페이지': '내 정보',
+    '사용자 관리': '사용자'
+};
+
+function renderBottomNav() {
+    const nav = document.getElementById('bottomNav');
+    if (!nav) return;
+    const items = [...document.querySelectorAll('.sidebar .menu-item')]
+        .filter(el => el.style.display !== 'none')
+        .slice(0, BOTTOM_NAV_MAX);
+
+    nav.innerHTML = '';
+    items.forEach(src => {
+        const icon = src.querySelector('.menu-icon');
+        const spans = src.querySelectorAll('span');
+        const label = (spans[spans.length - 1] || {}).textContent || '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.view = src.dataset.view || '';
+        btn.innerHTML = '<span class="bn-icon" aria-hidden="true"></span><span class="bn-label"></span>';
+        btn.querySelector('.bn-icon').textContent = icon ? icon.textContent : '•';
+        btn.querySelector('.bn-label').textContent = BOTTOM_NAV_SHORT[label.trim()] || label.trim();
+        btn.addEventListener('click', () => {
+            src.click();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        nav.appendChild(btn);
+    });
+    syncBottomNav();
+}
+
+function syncBottomNav() {
+    const active = document.querySelector('.sidebar .menu-item.active');
+    const view = active ? active.dataset.view : null;
+    document.querySelectorAll('#bottomNav button').forEach(b => {
+        b.classList.toggle('active', !!view && b.dataset.view === view);
+    });
 }
 
 // ============================================
@@ -3974,6 +4101,7 @@ function switchView(viewId) {
         });
     document.getElementById(viewId).classList.remove('hidden');
     document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+    setTimeout(syncBottomNav, 0);   // v4.2.4: 호출부가 active를 붙인 뒤 반영
 }
 
 async function showDashboard() {
@@ -4278,7 +4406,7 @@ function renderDepartmentBudgetOverview(departmentId) {
                 </div>
                 <div>
                     <div style="color:#7f8c8d;font-size:12px">사용 가능</div>
-                    <div style="font-size:18px;font-weight:bold;color:#667eea">${formatMoney(summary.available)}</div>
+                    <div style="font-size:18px;font-weight:bold;color:#0C8B4E">${formatMoney(summary.available)}</div>
                 </div>
             </div>
     `;
@@ -4489,7 +4617,7 @@ function onBusinessSelect() {
     const statusBadge = `<span style="display:inline-block;padding:2px 8px;background:${statusInfo.bg};color:${statusInfo.color};border-radius:10px;font-size:11px;font-weight:600;margin-left:5px">${statusInfo.badge} ${statusInfo.label}</span>`;
     
     let infoHtml = `
-        <div style="background:#f0f4ff;padding:10px;border-radius:8px;border-left:3px solid #667eea">
+        <div style="background:#f0f4ff;padding:10px;border-radius:8px;border-left:3px solid #0C8B4E">
             <div style="font-weight:600;color:#2c3e50;margin-bottom:5px">
                 ${code} - ${name} ${statusBadge}
             </div>
@@ -4811,7 +4939,7 @@ function renderRequestCard(request, showActions) {
             <div class="request-details">
                 <div class="detail-item">
                     <div class="detail-label">금액</div>
-                    <div class="detail-value" style="color:#667eea;font-size:16px">
+                    <div class="detail-value" style="color:#0C8B4E;font-size:16px">
                         ${formatMoney(request.amount)}
                     </div>
                 </div>
@@ -4911,7 +5039,7 @@ function renderApprovalCard(request) {
         const newRate = ((afterApproval / status.totalBudget) * 100).toFixed(1);
         
         budgetWarning = `
-            <div style="background:#f8f9fa;padding:12px;border-radius:8px;margin:10px 0;font-size:13px;border-left:4px solid #667eea">
+            <div style="background:#f8f9fa;padding:12px;border-radius:8px;margin:10px 0;font-size:13px;border-left:4px solid #0C8B4E">
                 💡 <strong>${getCategoryName(request.category)} 예산 정보</strong><br>
                 연간 계획: ${formatMoney(status.totalBudget)} / 
                 현재 사용: ${formatMoney(status.approved)} (${status.usageRate}%)<br>
@@ -4961,7 +5089,7 @@ function renderApprovalCard(request) {
             <div class="request-details">
                 <div class="detail-item">
                     <div class="detail-label">금액</div>
-                    <div class="detail-value" style="color:#667eea;font-size:18px">
+                    <div class="detail-value" style="color:#0C8B4E;font-size:18px">
                         ${formatMoney(request.amount)}
                     </div>
                 </div>
@@ -5600,7 +5728,7 @@ function renderCollapsibleDeptCard(dept) {
                     </div>
                     <div class="dept-stat-item">
                         <div class="label">잔액</div>
-                        <div class="value" style="color:#667eea">${formatMoney(dept.available)}</div>
+                        <div class="value" style="color:#0C8B4E">${formatMoney(dept.available)}</div>
                     </div>
                     <div class="dept-stat-item" style="min-width:120px">
                         <div class="label">집행률</div>
@@ -5653,7 +5781,7 @@ function renderDeptDetailTable(departmentId) {
                 <td class="amount">${formatMoney(status.totalBudget)}</td>
                 <td class="amount" style="color:#27ae60">${formatMoney(status.approved)}</td>
                 <td class="amount" style="color:#f39c12">${formatMoney(status.pending)}</td>
-                <td class="amount" style="color:#667eea"><strong>${formatMoney(status.available)}</strong></td>
+                <td class="amount" style="color:#0C8B4E"><strong>${formatMoney(status.available)}</strong></td>
                 <td class="amount" style="color:${rateColor}"><strong>${status.usageRate}%</strong></td>
             </tr>
         `;
@@ -5726,7 +5854,7 @@ function renderDetailedDepartmentStatus(departmentId) {
                 <td class="amount">${formatMoney(status.totalBudget)}</td>
                 <td class="amount" style="color:#27ae60">${formatMoney(status.approved)}</td>
                 <td class="amount" style="color:#f39c12">${formatMoney(status.pending)}</td>
-                <td class="amount" style="color:#667eea"><strong>${formatMoney(status.available)}</strong></td>
+                <td class="amount" style="color:#0C8B4E"><strong>${formatMoney(status.available)}</strong></td>
                 <td class="amount" style="color:${rateColor}"><strong>${status.usageRate}%</strong></td>
             </tr>
         `;
@@ -5780,7 +5908,7 @@ function renderBudgetPlan() {
                     <td>${cat.name}</td>
                     <td class="amount">${formatMoney(status.totalBudget)}</td>
                     <td class="amount" style="color:#27ae60">${formatMoney(status.approved)}</td>
-                    <td class="amount" style="color:#667eea">${formatMoney(status.available)}</td>
+                    <td class="amount" style="color:#0C8B4E">${formatMoney(status.available)}</td>
                 </tr>
             `;
         });
@@ -6103,7 +6231,7 @@ function showDetailModal(id) {
             <div class="detail-info-grid">
                 <div class="detail-info-item">
                     <div class="label">신청 금액</div>
-                    <div class="value" style="color:#667eea;font-size:18px">${formatMoney(request.amount)}</div>
+                    <div class="value" style="color:#0C8B4E;font-size:18px">${formatMoney(request.amount)}</div>
                 </div>
                 <div class="detail-info-item">
                     <div class="label">사용 예정일</div>
@@ -6893,7 +7021,7 @@ function updateReportPreview() {
     document.querySelectorAll('.report-period-option').forEach(label => {
         const radio = label.querySelector('input[type="radio"]');
         if (radio && radio.checked) {
-            label.style.borderColor = '#667eea';
+            label.style.borderColor = '#0C8B4E';
             label.style.background = '#f0f4ff';
         } else {
             label.style.borderColor = '#e0e0e0';
@@ -6929,7 +7057,7 @@ function generateReport() {
     let html = `
         <div style="background:white;padding:30px;border-radius:12px;border:1px solid #e0e0e0;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
             <!-- 보고서 헤더 -->
-            <div style="text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:2px solid #667eea">
+            <div style="text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:2px solid #0C8B4E">
                 <h2 style="color:#2c3e50;margin-bottom:8px">교회 예산 집행 보고서</h2>
                 <p style="color:#7f8c8d;font-size:14px">${year}년 ${label} · ${deptName}</p>
                 <p style="color:#95a5a6;font-size:12px;margin-top:5px">생성일: ${new Date().toLocaleDateString('ko-KR')} · ${currentUser.name} (${ROLE_NAMES[currentUser.role]})</p>
@@ -7036,7 +7164,7 @@ function generateReport() {
                                         <span>${formatMoney(d.amount)} (${d.count}건)</span>
                                     </div>
                                     <div style="background:#e0e0e0;height:24px;border-radius:4px;overflow:hidden">
-                                        <div style="background:linear-gradient(90deg,#667eea,#764ba2);height:100%;width:${pct}%;transition:width 0.3s"></div>
+                                        <div style="background:linear-gradient(90deg,#0C8B4E,#046B3C);height:100%;width:${pct}%;transition:width 0.3s"></div>
                                     </div>
                                 </div>
                             `;
@@ -7066,7 +7194,7 @@ function generateReport() {
                                 <td>${getDepartmentName(r.department)}</td>
                                 <td>${getCategoryName(r.category)}</td>
                                 <td>${r.requestedByName}</td>
-                                <td class="amount" style="color:#667eea">${formatMoney(r.amount)}</td>
+                                <td class="amount" style="color:#0C8B4E">${formatMoney(r.amount)}</td>
                                 <td style="font-size:12px">${r.purpose.substring(0, 40)}${r.purpose.length > 40 ? '...' : ''}</td>
                             </tr>
                         `).join('')}
@@ -7339,10 +7467,10 @@ function getTermsHTML() {
         <div style="font-size:13px;line-height:1.8;color:#2c3e50;max-height:60vh;overflow-y:auto;padding-right:10px">
             <p style="color:#7f8c8d;margin-bottom:15px">시행일: 2026년 4월 1일 / 버전: ${POLICY_VERSION}</p>
             
-            <h3 style="color:#667eea;margin-top:15px">제1조 (목적)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제1조 (목적)</h3>
             <p>본 약관은 교회 예산 관리 시스템(이하 "서비스")의 이용 조건과 절차를 규정합니다.</p>
             
-            <h3 style="color:#667eea;margin-top:15px">제2조 (서비스 내용)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제2조 (서비스 내용)</h3>
             <p>본 서비스는 교회 부서별 예산 신청·승인·집행 관리를 위한 웹 시스템입니다.</p>
             <ul style="padding-left:20px">
                 <li>예산 신청 및 승인 처리</li>
@@ -7351,10 +7479,10 @@ function getTermsHTML() {
                 <li>알림 발송 (시뮬레이션)</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">제3조 (회원 가입)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제3조 (회원 가입)</h3>
             <p>회원 가입은 관리자에 의한 등록 방식으로 진행되며, 등록된 사용자는 임시 비밀번호로 로그인 후 비밀번호를 변경해야 합니다.</p>
             
-            <h3 style="color:#667eea;margin-top:15px">제4조 (회원의 의무)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제4조 (회원의 의무)</h3>
             <ul style="padding-left:20px">
                 <li>본인의 계정정보를 타인과 공유하지 않는다.</li>
                 <li>비밀번호를 안전하게 관리한다.</li>
@@ -7362,18 +7490,18 @@ function getTermsHTML() {
                 <li>시스템을 부정한 목적으로 사용하지 않는다.</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">제5조 (서비스 제공자의 의무)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제5조 (서비스 제공자의 의무)</h3>
             <ul style="padding-left:20px">
                 <li>안정적인 서비스 운영을 위해 노력한다.</li>
                 <li>회원의 개인정보를 보호한다.</li>
                 <li>시스템 장애 시 신속히 대응한다.</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">제6조 (운영 주체)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제6조 (운영 주체)</h3>
             <p><strong>시범운영 기간:</strong> 박호준 집사 (개인 명의)</p>
             <p><strong>정식 운영 시:</strong> 교회 재정위원회 (별도 결정)</p>
             
-            <h3 style="color:#667eea;margin-top:15px">제7조 (책임 한계)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제7조 (책임 한계)</h3>
             <p>본 시스템은 시범운영 단계로, 데이터 백업과 보관에 최선을 다하지만 다음의 경우 책임이 제한됩니다:</p>
             <ul style="padding-left:20px">
                 <li>천재지변, 시스템 장애로 인한 데이터 손실</li>
@@ -7381,10 +7509,10 @@ function getTermsHTML() {
                 <li>회원이 입력한 잘못된 정보로 인한 문제</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">제8조 (분쟁 해결)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제8조 (분쟁 해결)</h3>
             <p>본 서비스 이용 중 발생한 분쟁은 우선 당사자 간 협의로 해결하며, 협의가 어려운 경우 교회 재정위원회의 중재에 따릅니다.</p>
             
-            <h3 style="color:#667eea;margin-top:15px">제9조 (약관 변경)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">제9조 (약관 변경)</h3>
             <p>본 약관은 필요 시 변경될 수 있으며, 변경 시 회원에게 공지합니다.</p>
         </div>
     `;
@@ -7398,7 +7526,7 @@ function getPrivacyHTML() {
             
             <p>교회 예산 관리 시스템(이하 "본 시스템")은 「개인정보 보호법」을 준수하며, 회원의 개인정보를 안전하게 처리하기 위해 본 방침을 수립합니다.</p>
             
-            <h3 style="color:#667eea;margin-top:15px">1. 개인정보의 수집 항목</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">1. 개인정보의 수집 항목</h3>
             <p><strong>가. 필수 수집 항목</strong></p>
             <ul style="padding-left:20px">
                 <li>이름, 이메일 주소, 비밀번호 (암호화 저장)</li>
@@ -7412,7 +7540,7 @@ function getPrivacyHTML() {
                 <li>이용 기록 (신청·승인 이력)</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">2. 개인정보의 수집 및 이용 목적</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">2. 개인정보의 수집 및 이용 목적</h3>
             <ul style="padding-left:20px">
                 <li>회원 식별 및 본인 확인</li>
                 <li>예산 신청·승인 처리</li>
@@ -7421,21 +7549,21 @@ function getPrivacyHTML() {
                 <li>부정 이용 방지</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">3. 개인정보의 보유 및 이용 기간</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">3. 개인정보의 보유 및 이용 기간</h3>
             <ul style="padding-left:20px">
                 <li>회원 정보: 회원 탈퇴 시까지</li>
                 <li>이용 기록: 3년 (회계 자료 보관 의무)</li>
                 <li>로그인 기록: 1년</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">4. 개인정보의 제3자 제공</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">4. 개인정보의 제3자 제공</h3>
             <p>본 시스템은 회원의 동의 없이 제3자에게 개인정보를 제공하지 않습니다. 단, 다음의 경우는 예외입니다:</p>
             <ul style="padding-left:20px">
                 <li>법령에 의한 요구가 있는 경우</li>
                 <li>회원의 명시적 동의가 있는 경우</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">5. 개인정보 처리 위탁 (실제 도입 시)</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">5. 개인정보 처리 위탁 (실제 도입 시)</h3>
             <p>알림 발송 서비스 도입 시 다음과 같이 위탁됩니다:</p>
             <ul style="padding-left:20px">
                 <li><strong>수탁자:</strong> 솔라피(주) 또는 카카오비즈니스 등</li>
@@ -7444,7 +7572,7 @@ function getPrivacyHTML() {
             </ul>
             <p style="color:#e74c3c;font-size:11px;margin-top:5px">※ 현재 시범운영 단계에서는 알림이 시뮬레이션으로만 처리되며 외부에 정보를 제공하지 않습니다.</p>
             
-            <h3 style="color:#667eea;margin-top:15px">6. 회원의 권리</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">6. 회원의 권리</h3>
             <p>회원은 다음의 권리를 행사할 수 있습니다:</p>
             <ul style="padding-left:20px">
                 <li><strong>열람권:</strong> 본인의 개인정보 확인</li>
@@ -7454,7 +7582,7 @@ function getPrivacyHTML() {
             </ul>
             <p style="margin-top:8px">→ 마이페이지에서 직접 처리 가능합니다.</p>
             
-            <h3 style="color:#667eea;margin-top:15px">7. 개인정보 보호 책임자</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">7. 개인정보 보호 책임자</h3>
             <p>본 시스템의 개인정보 보호 책임자는 다음과 같습니다:</p>
             <div style="background:#f8f9fa;padding:12px;border-radius:8px;margin-top:8px">
                 <p><strong>책임자:</strong> 박호준 집사 (시범운영 단계)</p>
@@ -7462,7 +7590,7 @@ function getPrivacyHTML() {
                 <p style="color:#e74c3c;font-size:11px;margin-top:5px">※ 정식 운영 시 교회 재정위원회로 이관 예정</p>
             </div>
             
-            <h3 style="color:#667eea;margin-top:15px">8. 개인정보의 안전성 확보 조치</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">8. 개인정보의 안전성 확보 조치</h3>
             <ul style="padding-left:20px">
                 <li>비밀번호 암호화 저장 (SHA-256)</li>
                 <li>접근 권한 관리 (역할별 5단계)</li>
@@ -7471,7 +7599,7 @@ function getPrivacyHTML() {
                 <li>HTTPS 통신 (GitHub Pages 기본)</li>
             </ul>
             
-            <h3 style="color:#667eea;margin-top:15px">9. 권익 침해 구제 방법</h3>
+            <h3 style="color:#0C8B4E;margin-top:15px">9. 권익 침해 구제 방법</h3>
             <p>개인정보 침해 신고는 다음 기관에 문의하실 수 있습니다:</p>
             <ul style="padding-left:20px">
                 <li>개인정보보호위원회 (privacy.go.kr / 1833-6972)</li>
@@ -8091,7 +8219,7 @@ function showMyPage() {
             </div>
             <div style="padding:10px;background:#f8f9fa;border-radius:6px">
                 <div style="font-size:11px;color:#95a5a6">역할</div>
-                <div style="font-weight:600;color:#667eea">${ROLE_NAMES[user.role]}</div>
+                <div style="font-weight:600;color:#0C8B4E">${ROLE_NAMES[user.role]}</div>
             </div>
             <div style="padding:10px;background:#f8f9fa;border-radius:6px">
                 <div style="font-size:11px;color:#95a5a6">직분</div>
@@ -8546,7 +8674,7 @@ async function checkBackendStatus() {
     if (!statusEl) return;
     
     if (API_CONFIG.URL === 'FIREBASE_BACKEND') {
-        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.2.1)' : '⏳ Firebase 연결 중…';
+        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.2.5)' : '⏳ Firebase 연결 중…';
         statusEl.style.color = window.fbReady ? '#27ae60' : '#f39c12';
         return;
     }
