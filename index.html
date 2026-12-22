@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="육사교회 예산">
 <meta name="mobile-web-app-capable" content="yes">
-<title>교회 예산 관리 시스템 v4.2.5</title>
+<title>교회 예산 관리 시스템 v4.3</title>
 <!-- SheetJS for Excel handling -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -1591,7 +1591,8 @@ input:checked + .slider:before {
 <!-- ===== Firebase v4.0: SDK 로드 및 초기화 ===== -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  updatePassword, EmailAuthProvider, reauthenticateWithCredential }
   from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
   updateDoc, deleteDoc, query, where, serverTimestamp }
@@ -1613,7 +1614,8 @@ const db = getFirestore(app);
 // 일반 script에서 접근할 수 있도록 window에 노출
 window.fb = {
   app, auth, db,
-  authFns: { signInWithEmailAndPassword, signOut, onAuthStateChanged },
+  authFns: { signInWithEmailAndPassword, signOut, onAuthStateChanged,
+             updatePassword, EmailAuthProvider, reauthenticateWithCredential },
   dbFns: { collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where, serverTimestamp }
 };
 window.fbReady = true;
@@ -1630,17 +1632,26 @@ document.dispatchEvent(new Event('firebase-ready'));
     <div class="login-box">
         <div class="logo"><img src="data:image/png;base64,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" alt="육사교회"></div>
         <h1 class="login-title">교회 예산 관리 시스템</h1>
-        <p class="login-subtitle">v4.2.5 - Firebase 백엔드 (실시간)</p>
+        <p class="login-subtitle">v4.3 - Firebase 백엔드 (실시간)</p>
 
         <div id="loginForm">
             <div class="form-group">
-                <label>이메일</label>
-                <input type="email" id="loginEmail" placeholder="example@church.com" autocomplete="email">
+                <label>부서</label>
+                <select id="loginDept" onchange="onLoginDeptChange()">
+                    <option value="">선택하세요</option>
+                </select>
             </div>
+            <div class="form-group">
+                <label>직책</label>
+                <select id="loginRole" onchange="onLoginRoleChange()">
+                    <option value="">부서를 먼저 선택하세요</option>
+                </select>
+            </div>
+            <input type="hidden" id="loginEmail">
             <div class="form-group">
                 <label>비밀번호</label>
                 <div style="position:relative">
-                    <input type="password" id="loginPassword" placeholder="비밀번호" 
+                    <input type="password" id="loginPassword" placeholder="관리자에게 받은 비밀번호" 
                            onkeypress="if(event.key==='Enter') handleLogin()" 
                            autocomplete="current-password" 
                            style="padding-right:45px">
@@ -1691,7 +1702,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 <div id="mainApp" class="main-app">
     <div class="header">
         <div class="header-left">
-            <h1><img class="brand-mark" src="data:image/png;base64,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" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.2.5</span></h1>
+            <h1><img class="brand-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAa60lEQVR42u19eZgV5ZX3Oe/7VtVd+/a+N9BAA7KvguICBgiCfolJfDKToJ+C+jhMzEQziZmMZsaYGDUzSUYTMPFzy2MkziSuIIooYGRrFhsQsGmgaXqD3rtv36WW9z3fH9V9aXqjaSBChnruc6Hq3q6u+tV5z/mdtRH++Pdweet7Y5chuAzQZYAu5CY+31+PgIiAgJ27AADU+SkBEQGdOvC/ACAEZIgISECSiEiSlEAKSMFpQCAgA2TAOCDnnT+iXMT+9gBiiAyYAlLKkY4FygFkwI2Q7k83gulGMKj50jQfQwQARdRoR8N2tMEMN5jhVisipQmkgAngOmOCASpQiuiSBwgBGDICUNJSjgnIUnypE5OvmJE6YnLysNFJOfnetFQjoLPeL8NSTpPZXhVrLG2rLWk5tqPpyN6W483RJkUKhMG4jgCKFF3YW7gwPAgBOTKHHLBjAFgYyluYPWlh7uSZaUVZnuRBn/ZkvGV7Y9m7NSXvnthT3loNQKB5BQpJ6gItvfMPEAIw5FLZYMe8RvCm3CnfHHbdvOwJfuHp9fuOkq12NCqtVivikAQAgTyk+31cD2k+wXivPxVx4utP7PvDsY9W13wSM8OgeTnTFEm6yAHiyKSSYEfSfGl3FM65p2j+qGBut++E7dj+1srdzeX7Wo4fCp+oijU1Wu0RaZmORaAAAIEZQvdzPU0P5HtTRwWzJyQPmZpSOC5UENS83c52KFzzu7L3Xyzf2BhtBM3PGZekLkaAEBEBldXu0wP/WLTgn0YvzvOluRrXVb3HI/Xv1+5558Se7Y2Hq6MN4FgA4BopYAyAAeKp0xEBKFAKSIKSAABCz/Olz0wbuSh70vycSUP8GV1PXh1t/K/SNb8pWxe12pkeICA6Tyr8/ADEkUtpgrS/POSqxyZ944pQfuLqHZLvVO968eim9XWfhmMtgAhcR6ZxZB1MBxL30vEvdr65FMllSZIUKRukBURBb/K8zPF3DL9+Ud40gTwB08HWqh/ueeWN41uBa5wbkuRFAZBA7pjh/GDWf0y5/etDZwOAQ1IgjzrmS0c3rDi87tOmcgAC4eVMABARqUEpVOaKKaBUDjgxAByfWrh85IL/O3yuTxjuLwWAVys2//Mnv68KnxRG0DlnjM4JIEREAmWFvzR09ooZ9+R6Uyzl6EwQ0AtHNjx54I3SlgrgGhOe82uPT7EHJw7SHp089Ptjv3zniLkI6F5ATax5+Y7fvVmxmelBQjiX5cbhaxMGy/0YKUnKemzK7b+ZcXdQ8zokNSa21Jd+Y8svf33w7UY7xnU/Mn4h6K+7NhkXTHjq4y1vHd+yvu7TMUn5wwKZDsmQ5vu7odcYwlhf+wkAMsYHfQGDBIgjU44Z4Pofr/nu3SPnWcrhyCTRQ3tW3VW88nh7HdeDyNiFZnEEkICpIlzzYvmmuLTmZo3nyCzlzMkaNymlcE3VDtMxOdcGh9FgAOLIpBPP9aasnvuv87MnxqVlcO1QuPaWj55YdeQD0Hyc6/ICQ9MTJs51QvZxza4P6g5cmzk20xOKS2tC8pAbsiesrdnVZrUPDqOzBshFJ9+btv4L/z45ZVhc2h6uv1296+aNjx1qrRKeJHXBSO0ZFx0ACN1X0Vb9SsXHY0MF40IFcWkP82cszpv+ZmVxqxUeBEZnBxBDphwz25P8wbxHxiTlxqXt4dozh99fsuVXMSW55j0vlvVcNkXEhSfqmKuOfZTtTZmVXhSXdrY3eVHetD8f3xq2IuwsMToLgBgiKBng+tq5D01KGeqi88TBN+8vfoZpXmRcnVcKey6ixBhH5KsrPvbqvjmZY12Mrssc+2rFx7ZykDE67wAhAAeU0vzv6773hazxcWl5uP7Ewbd+sPN5YQQV4Ocb1uqplQBQCGNd5Xav7p+TOTYuraH+jLHJQ1aVb+RMO/8ACeSO1fbY1DvuGnFDTNperj9zeP39xSuFniQBLip0usCEghvrKrdm+zNmpRfFpD0+VGAI4/2q7UJ4B0hWBwQQRy6t8OKhV6+cfpcpHQ/X1tR8smTzL7nmVRcrOglR4lxfXbV9elrR2FCeKZ05WWN3th4vbTrChWcgV84GonpIWjmBzOevvFeS0rk4Ej6xZMuvADkhu5jR6eCTyAD5ki2/OhI+oXMhST1/5b05gUySFuvqHg8aIARU0nxq2rJMT0iScpTzzW1Pt8TDjOsXiVY+k11TjOst8fA3tz3tKEeSyvSEnpq2TEkzkSwYPEAcubTabxo6+2sFM1035+F9/7O9dq8w/J+7RR/4JkkKw7+9du/D+/5HZ8JSztcKZt40dLa02jnywQOEAKQcr+7/xeQlikhnYkfj4ScPvMaNJKkuGXQ6MFKSG0lPHnhtR+NhnQlF9IvJS7y6n5SDgwaII1d2ZPmoG4uCOQqUJHXf7hdJSUAkuMQ2AgBEUvK+3S9KUgpUUTBn+agblR3pX4hYP6pHKjvFl/69MTdJUgL5y8f+sv3EXq755aWgenpbaIpr/u0n9r587C8CuST1vTE3pfjSpbL7UUasH5+L7OjS4XPdJERMWo/s/zNyww0bX6IbgUJuPLL/zzFpAUCWJ3np8LlkR93w5lkAhACSHI+RtLxoARFxZL8v31TefIwJz18nXXfhPDUmPOXNx35fvokjI6LlRQs8RpKkPjUR61t8Yovzpg4PZBGArZxfHnoXuX5Ji08XIdJ/eehdWzkEMDyQtThvKtmxvoSI9ePL3Fk4hwAY4ru1e0qbjuKZxMfNu3NkXV8MB8DG4PxnurteQzchQuEpbTr6bu0ehkgAdxbOAejT7LDeDqGU1pBQ/g1Z490jzx3dgEDYNy4COUNGJJVjSTsqrUjHy44paROQe6E4gGSsi+m5LiUn3uUaoqeXRQACINBzRze4uzdkjR8SypfSYr2patFH0Ce+OGeyl+sAUBVtXH9yHwlvr7yZI5PSdpw4MO4zgjme5ExPKCg8HNFWssWJ1cVaa+MtttUOACC8fSf2kJQjpQUAwDVgGvTtxHQTiq4nREAiOSN9TIYRlKQYoq3kRw2llnI6q2tAkSLhXX9yX1W0Md+X5uX64pzJKw++yQxD9WC/vQCkgAD5jTmT3d33TuyJxFq4kdSDOiMCSDOcFci6tWDBwtwpE5KHZHuSu1UixKRVHW3c0XTkrepdb1bvjJntTPd3wxoBSTl5/vQrkvIA4Ej7yfLwCWSiL0dP2lE4dQaELulWRCTH+vnkJddnXuEeMaVV8Na36uOtiRMSAGciEmt578SeZcNvAIAbcyav/Gx1r/696MXzUnbIlzorvcg98k5NCSJib1KqpPXdcV99cOyXMzxJiRVun06yPVwbGcwZGcz5+6HXlLbV/HDPK69VbGa6r6s648gcJ3ZL7rSnpy8FgJ8eeOOhXc9zI9RXVuuG3GnJmk+CYsDandj6k/u7QRl1LEXKISWQtTtmT6ARCBHfqSlxAZqVXhTypbZa7Yjdn4roqd6kY09JHpphJAFAuxPf2lhGXO+GLiIqO77yynvvLZoPAA5JABTIGCLrjZjaSjLE0Um5f772n+/xJD1b+g7XA6evNbTJcSXLUna/doj+35V3F/oz3b0TsZaCt7/lkMIuipYhMmQMiPWh0RQQcX1rY1m7Ew8IT4aRNCV56MbaEqZpkugMEgTKuTJthLu7v7WyNtqIXOv2wKUVuWnIVfcWzbeV5Mg4cgT4uP6zj+oOHIs2tthRqaTGRboWGBXImpc7eWxSHgFIUgzw6WlL15/YV95+knWeFjteyJB11OVBf4522I5JUm4qtdWODo4QIddqo437WytnphUBwJVpIzZW7+xJqUUvuQFkk5OHubu7msrBMTk3HJBd1xeQurVgliJCBABCwH/Zu+rxva92ZNgTD40IEL3CeOHqf/r6kKsBQIIymLgxZ8qKg28wbiiQACDdDP3paRzZt5JmyDiyhHGEQWYEmeOYu5rKXYAmJw+D3sJbrKfDAtwYHcxxd/e2Hu/D8WOBDtXYgcWGkwfAjoHmRyPA9ADXA0wPgB4AzR+LNGxrKEtkZhRRqKtaBfAg15CLTlgFokDuQY49+H2nkJ+22M+FECRucHQwB7jR08KK7taEZJLuz/OlukfKwrXAuuOKgEByd/PRr+TPcJTkjBPQSzP/4d+9KduajjZY7THlKFICWZIwso2kBSPnPTz+q+4Dd03vzpZjgBwRwLGHJ+W9e/2DiihZ97vnXz5ywdcLZjFkCzc9caStmgm9ywInAUzrUHMIABpyDZmjJODZ59EYKwvXurt5vtQk3d9mRxFPy1OLbnablMwwgql6wK39qoo2AXZPbEtSqHmfLXv/H0YuyPOmuGpodFLuqmseiEur0QxHpS1JaYz7uZ7hSXLjCYqUJNIYX39i34c1nzDNJ4kAyOBiZKfAuluaEUwzggBgcNG99JWUVzPcMioXEJ8wvNyISRNA9EWd3BoaV/IS90JAgLwq2uQoKRhP1QMZRrDNCiPjXdV0jwWsVLoR1JgAgFY72mi1A4puDgYBIdPqYs03bfzpZ23VGuMMUZKylKMzLc+XVhTMHpOUOyKQle1NAUBT2a7i0Bhfd2LP323+heqwOOQauAazrd5sa3fi7vkj0qw32xrMtm6MARFAyfRO+FzzlKL7040gKNXPUrOVQ8pRyqEuvIEIAEWj1e6qeY0J9zxnWGJAKqj5OtiEtCLS6im6DBGAhO4raa64at2/fmvUwtsKrxsVzO1VX7p6lIh2NB3+3eH1L5RvVIA84fdy/Wikfuza79tmeGnRF/9z6u0A8OtD7z2+94+akdRktQM/tb5cCzsykOWGBBmiIsWRFQWzDjWXIxi9ShACZnpCHJEzLS6tNid2ykIiRKQVlVYaAAAENR+QQkDoc4kBAFBqJ0CtVsSUVg/dTsqxwWWyyFrM8E92v/ST/a9NTBk2LaVwdFJunjctSfNyRJtksxWpijbtb63c0XTkaEslSBM0PyBKJwYAgAyYkKTqzTaIt4XdgwARx2yJt/Z6q0BydvooAFCgGHAFxABmpRetqdjc00K7R0Kab/v8nzikNMbfrtl9219+wXVfR1UsMlNarVakwJcGAKmaD3q4nKK3Z97xHcctbD9NdkkgLwxl886oq+th2ko2WZE1tSVraks4MoEMARSQo5QChYAG18akDmfIEqUNCBiTVkW0AQA1FA4TolMAOSIyIVDY5Jym+0Ch8CzOnep61In3RTlTfiRelX2EYhAxWfcTEAIGNW83KSMip9NyccRzKiR3PaYMX3Lx/J8kaV4F1LXHgnUhd50Sd+oXul0EXdW8QL6l4dC17z+EXKfeeFA3y8CRKTs6I3Pc1JRCBcSQERBDpoCmpAyblTFm28l9XPNR3xfv5ofPQ7dPgmsL7DOYQ6fTNoasi69Mna9TdTCuoHVdBeTicHaPRz409ssMkTr4N7oigIA/GncLkTq9UPbUwygLn9jfWlUWPnGsva7bVxAxIbmSzuSsunGypk7yHtL9BtfjjtmVGjDEBGHp+oMJzcZO9xOoSw9P4iNXnfc8T1+bzoQVa7515Lyb86a5ihkA2uxYkuZ1udXCnMl3jlr4wsG3Pf4MeXrFUJsdnb3+4fp4G+eaIgXC47JBl/QZwgh1XkaTHe0ZORM9/YxwJ0A+rvu5HrfNU/eLLGzHnzj4lodrrmm0pTk3a8LE5KGJWtxXKjY3mG0aE5Y0p6WOvCZjjLsYEeD1quLKSANnwlKOYOxIex2cyVFAQMG4FWuenjXu2Rl3KyIAJCBLOXduX/nSrOV+YSCgIrVi2tLqaOO649uA6z1c0z4EhMDPdV/n98N2tKe30UMHMdZghm3laEyENF+aHmiMNSPyjr4tZG127Ac7n3PDdiBtiDc/ev0PJiYPlaQYcgK6d+dz4YZDoAcg1njb1DuuyRgjSXFgiPgve/5YWrkNjCAIAwAAOWjefrP7SCTtWOvCgqtenv3tkOZzm6gEsLeqd71WuvZL+TNuH3atBMURPVx/67oHH9j14m9LV3dbadipTVQ3VkxOmh4IaT6XKzWYYWCs3yVGAMjrzXCT1Z7lSRaM5/tSD7UcO40aIGqeJFJOvj/zxuxJMTtyVfqoBG0DgPtH3ViVP0PnumlHv5g7FQB457pfNmJuaXpRqzTfqNoJHS1jqr8aYyWzjKQfT7/r7pHz3BgFAjDAiGP+cM8qZgQe3rPq5typybrPFSwN+W9m3FUQyGizY/3rzQRpyPeluu0gTVZ7vRkG5N3krJcl1mZFqqNNbjqsKJjzoVLdKIYiknZ0cvLQFdOXdguDIuAjE27t6Xy7//nemJsBoDxS96fj22CgXjj9n/wZLufgiK75+9au5w83H9O8ycfDNcu2P/Patd91JQsB2uzYS0c2PD7ltoFofVCqqNPLqY42tVkR6FEwzHoJ90qztNOFmxga0tf5TelYyolJyyHp2iz33VaO1flKfJSg/A7JFisyIGCIGBMnIvWLNv3MUg65rgHyH+377xcPvSeMoC1trgdeP/bRPcW/dY0RR7Z85/Of1e0PuEt4AFviBkvDtSDNns4A642tqpKWY+7utNRCEEavHExnXGfCy3WBvCOCh8iQaUzona/ERwn0BfKBR3AkKaEHd9cdeHDPKxrjMcdcvuPZR0te4YbfZXeSFDeCz5a+M//DH5e31/328Po/HHkfPcmOOnP+ToICYUxLLXR3S1qOdfoZZwyYMVHceMTdHRcqyPGl1UYbWZegoiICYWxtLLt50+OyC13svT4EAAFWzLh7iC+t/2qrhErqSikdkkwP/Kp0jY/rq2s+2Vt/kBtJXTWXi9EHNbsnvvegpSTX/LLT6e0/caakneNLGxcqcI8UNx6B3tIEomcsErj2SUtFvdmWYSQFhOeqtKLXw7WsS1iagABFXbx5deXJAcpCePKSTiPQJz5GZwuQl+tdVaoCQBSP7VkFXOuGzimM9EC7HQNEhmKAfTEkravSigLCAwD1ZtsnLRVwemS5TwliTGuNNm1rKLs5bxoALMqd/Fr5Jup+Z4QomK6dsTbWxYT3G/eTpEB41tbuadj6FALsbakC4e0KBAEJI6j6tnqSFCKHAbNzAiSiRbkdqa1tDWWt0aae+ag+EoeAiuTa2hIXoC9mT/J7kyOOhaeXBbmGY4AASVLuCwl7PiUCAqaVhWvKWo4BEDAduN5N2p0z1dx0+sADKmmWyvF7k7+YPck9sra2BEgyQDUQX8zl42tqS2LSIoB8X9q8rAnoxBgOfkxDQPNyZAbXOLJA782rhEwTekDoQSZ0OLfaUDrlD1LP58GQoROblzUh35dGADFpraktAeHpNXXce2aVc/14a9WHJz9dlDsVAJYNn/tmxeZzueSP60ur/U22khrjiTBwTxFwzlNtjYfrDFFHAQCuL9Kj+QWXDZ/r7n548tPjrVVc770wTPQlhAD0QvnGxblTFdHCnEmjU4cfaqlgwjir+iDqfF+y5b9OxTMQgV2ofn0iAq4/UPL7dCOgSCGgTbLFiSVSDwyRnPjo1OELcya5/uML5Ruh79IM0afO07xrqncfbT9Z6M/UmLh/1MJ7tz7NhBdgMOWbyLSe+uJC9fwg+6SxDNw8BwEggjC6JI2Yktb9oxZqTBDR0faTa6p3o+btS/33WR/EUcTNthVl6xBRkrq98PrClGHKiQ+uNqUzJEY9I2EXpD5IGFz3c83PdT/XfAl0GKJy4oUpw24vvF6SQsQVZeviZhtHQWdboyhJoeZ7/uiGk/EWl5v827ivkjTxUpioo4gSdvP04hhG0vy3cV91K3tOxlueP7oBNV8/PjPr55lzpjVHG37+2WqOzCG5ZNi1M7MnSjvC8ZKcOsSRSTsyM3vikmHXOiQ5sp9/tro52sBZfx1krP8Cdab5VxxaWxauZcA4sqen3oGMAxFeaui40Vlk/Ompd3BkDFhZuHbFobVMO0PLAOvfBiETMSvyQMnLDNFSzoy0kd8f+xVptnHGLzHxYVyabd8f+5UZaSMt5TDEB0pejlkRZILOpVdDkuR6YHXF5j9Vbne7HB6dcOvMnImOGeHIL53FxR0zMjNn4qMTbnU7Tv5UuX11xWauB87YccIG1OHIjW/veq4u3sqRCSb+MOu+ZE9QSYtdCsqIIVPSSvYE/zDrPsEER1YXb/32rucYN85Pv5giQq7XttctLX6GI7OkMyKY/fLV3wGS2FsA5SJTPYikgOTLV39nRDDbkg5HtrT4mdr2OuT6QEjvgDoOCUgIT2ljmaF552SNjUl7bCgvy5v6dsVfBPfQRYwOB5RWeOWsf/zG0NkxaXu49rMDbzxz8C3RS03qufWsEpDgxvs1u6akjRgfKohLa1Z6kVf3r6vcJoROF58cISBHcKz2x6ff9Z3RN8al5eX6m9U77972a6H55YBbBs6mbx4Rka2uKv5C9sSh/oy4tOdkjvXqvnWV2xjX8WLqkWKICCSt9senL3vwii+50w+KGw/fsulxB5EuRFt4p9XnpmOurt55U970bG+yi1G2P311VTER9M+4/po2S0mblLNy1vLvjF7k9vd/1lazcMOjTVZkgKpnkJMXCIhzLWy1v1lZvChvmovRrPSiaakj3qvZHTXDQvuc24EE49JqTzUCr17z3W8OuyaBzvwPHqmJN/M+gj7nc3aHi1GrFX69ctvszCuG+TPi0hoXKrilYObu5vKKlgoUHv55dEO7DpCKt16dNf7tOT+8On2UO/1gW2PZ4o0/rY418c6s/AWf/uJi1GZFXq34+IpQ/oTkIZZyMj2h2wvn2ABb6g8oaXJudK/Ov6BTLJFLO8oAHhz/tZeuui/Tk2Qpx+Da61XFX/noyUYrMjh0Bj8/iIAY10zlvHrsI4Npc7LGuQcX5Eyanz2xNFxT0VrpNvVfUJhcaJRjkh2dnTVu1dX33zlirls3xJH9bP9r9xSvtADPpYN98BOoCAgZYyjWVxWXtB6/LnNcSPNZyhkWyLxzxA1DAlmlbdX1kToXSres8Tx6nhwZIirHJDs2OpT/5NQ7npq+bIg/3VKOxkRNrPm2rU+t+OxtpvmBsXMZ0XV5yNvlMYGXB03CxT9o8vKo0svDbi+PS/4rA9Rz4DacGrg95BwHbsPfwMDtfka2gzzrke3wtzqyvWtY0m0uRORM8yWG/rfa0VYzfKT/of9McK4lhv4rUupv+K8idCuaQeQo+Bn/bIT8/CIE4vOfMUYAQJf/Mgtc/tM1lwH6X7n9f79RQ2iaBvrQAAAAAElFTkSuQmCC" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.3</span></h1>
             <p id="currentUserInfo"></p>
         </div>
         <div class="header-right">
@@ -1721,6 +1732,35 @@ document.dispatchEvent(new Event('firebase-ready'));
     
     <!-- v3.5: 토스트 컨테이너 -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- v4.3: 최초 로그인 비밀번호 설정 (닫을 수 없음) -->
+    <div class="modal" id="firstLoginModal" style="z-index:3000">
+        <div class="modal-content" style="max-width:430px">
+            <div class="modal-header"><h2>🔐 비밀번호 설정</h2></div>
+            <p style="color:#5a6977;font-size:14px;line-height:1.7;margin-bottom:18px">
+                받으신 비밀번호는 임시 비밀번호입니다.<br>
+                본인만 아는 비밀번호로 바꾼 뒤 사용해 주세요.
+            </p>
+            <div class="form-group">
+                <label>새 비밀번호 (6자 이상)</label>
+                <input type="password" id="flNew" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label>새 비밀번호 다시 입력</label>
+                <input type="password" id="flNew2" autocomplete="new-password"
+                       onkeypress="if(event.key==='Enter') submitFirstLoginPassword()">
+            </div>
+            <div id="flMsg" style="font-size:13px;min-height:20px;margin-bottom:10px"></div>
+            <button class="btn btn-primary" id="flSubmit" onclick="submitFirstLoginPassword()">
+                설정하고 시작하기
+            </button>
+            <button type="button" onclick="handleLogout()"
+                    style="width:100%;margin-top:8px;background:none;border:none;color:#7f8c8d;
+                           font-size:13px;cursor:pointer;padding:8px;font-family:inherit">
+                나중에 하기 (로그아웃)
+            </button>
+        </div>
+    </div>
 
     <!-- v4.2.4: 휴대폰 하단 탭 (사이드바 메뉴를 그대로 비춘다) -->
     <nav class="bottom-nav" id="bottomNav" aria-label="주요 메뉴"></nav>
@@ -2485,7 +2525,8 @@ async function fetchAPI(action, params = {}) {
         collection, doc, getDoc, getDocs, setDoc, addDoc,
         updateDoc, query, where, serverTimestamp
     } = window.fb.dbFns;
-    const { signInWithEmailAndPassword, signOut } = window.fb.authFns;
+    const { signInWithEmailAndPassword, signOut,
+            updatePassword, EmailAuthProvider, reauthenticateWithCredential } = window.fb.authFns;
 
     try {
         switch (action) {
@@ -2530,10 +2571,46 @@ async function fetchAPI(action, params = {}) {
                 kakaoPhone: profile.kakaoPhone || profile.phone || '',
                 position: profile.position || '',
                 viewScope: profile.viewScope || null,   // v4.2.1: 교역자 조회 범위
-                firstLogin: profile.firstLogin || false,
+                firstLogin: profile.firstLogin !== false,   // v4.3: 필드가 없으면 변경 필요
                 token: uid  // Firebase는 uid를 토큰처럼 사용
             };
             return { success: true, user };
+        }
+
+        // ---------- 비밀번호 변경 (v4.3) ----------
+        case 'changePassword': {
+            const { currentPassword, newPassword } = params;
+            const fbUser = auth.currentUser;
+            if (!fbUser) return { success:false, error:'로그인이 만료되었습니다. 다시 로그인해 주세요.' };
+            if (!newPassword || newPassword.length < 6)
+                return { success:false, error:'비밀번호는 6자 이상이어야 합니다.' };
+
+            // 현재 비밀번호를 받은 경우에만 재인증 (최초 설정은 방금 로그인했으므로 생략)
+            if (currentPassword) {
+                try {
+                    const cred = EmailAuthProvider.credential(fbUser.email, currentPassword);
+                    await reauthenticateWithCredential(fbUser, cred);
+                } catch (e) {
+                    return { success:false, error:'현재 비밀번호가 올바르지 않습니다.' };
+                }
+            }
+            try {
+                await updatePassword(fbUser, newPassword);
+            } catch (e) {
+                if (e.code === 'auth/requires-recent-login')
+                    return { success:false, error:'보안을 위해 다시 로그인한 뒤 변경해 주세요.' };
+                if (e.code === 'auth/weak-password')
+                    return { success:false, error:'비밀번호가 너무 단순합니다. 6자 이상으로 정해주세요.' };
+                return { success:false, error:'변경하지 못했습니다: ' + (e.code || e.message) };
+            }
+            try {
+                await updateDoc(doc(db, 'users', fbUser.uid), {
+                    firstLogin: false,
+                    passwordChangedAt: new Date().toISOString()
+                });
+            } catch (e) { /* 프로필 기록 실패는 변경 자체를 되돌리지 않는다 */ }
+            if (currentUser) currentUser.firstLogin = false;
+            return { success:true };
         }
 
         // ---------- 로그아웃 ----------
@@ -3208,6 +3285,7 @@ function ministerHandlesDepartment(deptId) {
 // 초기화
 // ============================================
 function initApp() {
+    initLoginSelects();   // v4.3: 로그인 드롭다운 채우기
     // v4.1: 구버전(v3.8) 캐시 정리 — 부서/예산이 옛 값으로 남는 문제 해결
     if (localStorage.getItem('cb_v41_migrated') !== '1') {
         [STORAGE_KEYS.BUDGET_PLANS, STORAGE_KEYS.DEPARTMENTS, STORAGE_KEYS.CATEGORIES]
@@ -3723,6 +3801,69 @@ function showLogin() {
     document.getElementById('loginForm').classList.remove('hidden');
 }
 
+/* ============================================
+   v4.3: 부서·직책 드롭다운 로그인
+   계정은 직책 기준으로 발급되므로 아이디를 외울 필요가 없다.
+   고른 값이 내부적으로 Firebase 계정 주소로 바뀐다.
+   ============================================ */
+const LOGIN_DOMAIN = '@test.com';
+const LOGIN_GROUPS = [
+    ['운영위원회',          [['부서원','steering_member'],   ['부서장','steering_leader']]],
+    ['예배위원회',          [['부서원','worship_member'],    ['부서장','worship_leader']]],
+    ['선교양육위원회',       [['부서원','mission_edu_member'],['부서장','mission_edu_leader']]],
+    ['교육위원회(본부)',     [['부서원','edu_hq_member'],     ['부서장','edu_hq_leader']]],
+    ['교육위원회(유치부)',   [['부서원','edu_kinder_member'], ['부서장','edu_kinder_leader']]],
+    ['교육위원회(초등부)',   [['부서원','edu_elem_member'],   ['부서장','edu_elem_leader']]],
+    ['교육위원회(중고등부)', [['부서원','edu_teen_member'],   ['부서장','edu_teen_leader']]],
+    ['교육위원회(청년부)',   [['부서원','edu_youth_member'],  ['부서장','edu_youth_leader']]],
+    ['생도위원회',          [['부서원','cadet_member'],      ['부서장','cadet_leader']]],
+    ['신우위원회',          [['부서원','shinwoo_member'],    ['부서장','shinwoo_leader']]],
+    ['관리위원회',          [['부서원','manage_member'],     ['부서장','manage_leader']]],
+    ['찬양위원회',          [['부서원','praise_member'],     ['부서장','praise_leader']]],
+    ['경조위원회',          [['부서원','condolence_member'], ['부서장','condolence_leader']]],
+    ['감사위원회',          [['부서원','audit_member'],      ['부서장','audit_leader']]],
+    ['여전도회',            [['부서원','women_member'],      ['부서장','women_leader']]],
+    ['남선교회',            [['부서원','men_member'],        ['부서장','men_leader']]],
+    ['재정위원회',          [['재정부장','finance'],         ['재정위원장','chair']]],
+    ['교역자 · 관리자',      [['담임목사','senior_pastor'],   ['교역자1','minister1'],
+                             ['교역자2','minister2'],        ['교역자3 (예비)','minister3'],
+                             ['관리자','admin']]]
+];
+
+function initLoginSelects() {
+    const dept = document.getElementById('loginDept');
+    if (!dept || dept.dataset.ready) return;
+    LOGIN_GROUPS.forEach((g, i) => {
+        const o = document.createElement('option');
+        o.value = String(i); o.textContent = g[0];
+        dept.appendChild(o);
+    });
+    dept.dataset.ready = '1';
+}
+
+function onLoginDeptChange() {
+    const i = document.getElementById('loginDept').value;
+    const role = document.getElementById('loginRole');
+    role.innerHTML = '';
+    document.getElementById('loginEmail').value = '';
+    if (i === '') {
+        role.innerHTML = '<option value="">부서를 먼저 선택하세요</option>';
+        return;
+    }
+    role.innerHTML = '<option value="">선택하세요</option>';
+    LOGIN_GROUPS[Number(i)][1].forEach(([label, id]) => {
+        const o = document.createElement('option');
+        o.value = id; o.textContent = label;
+        role.appendChild(o);
+    });
+    role.focus();
+}
+
+function onLoginRoleChange() {
+    const id = document.getElementById('loginRole').value;
+    document.getElementById('loginEmail').value = id ? id + LOGIN_DOMAIN : '';
+}
+
 async function handleLogin() {
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
@@ -3748,11 +3889,7 @@ async function handleLogin() {
             
             if (currentUser.firstLogin) {
                 showMainApp();
-                setTimeout(() => {
-                    if (confirm('첫 로그인입니다. 보안을 위해 비밀번호를 변경하시겠습니까?')) {
-                        showMyPage();
-                    }
-                }, 500);
+                setTimeout(openFirstLoginModal, 400);   // v4.3: 설정 전까지 진행 불가
             } else {
                 showMainApp();
             }
@@ -8306,51 +8443,78 @@ function saveMyInfo() {
     showMyPage(); // 새로 표시
 }
 
+/* v4.3: 최초 로그인 비밀번호 설정 */
+function openFirstLoginModal() {
+    const m = document.getElementById('firstLoginModal');
+    if (!m) return;
+    document.getElementById('flNew').value = '';
+    document.getElementById('flNew2').value = '';
+    document.getElementById('flMsg').textContent = '';
+    m.classList.add('active');
+    setTimeout(() => document.getElementById('flNew').focus(), 100);
+}
+
+async function submitFirstLoginPassword() {
+    const msg = document.getElementById('flMsg');
+    const btn = document.getElementById('flSubmit');
+    const a = document.getElementById('flNew').value;
+    const b = document.getElementById('flNew2').value;
+
+    const fail = t => { msg.style.color = '#c0392b'; msg.textContent = t; };
+    if (!a || !b) return fail('두 칸 모두 입력해 주세요.');
+    if (a !== b)  return fail('두 비밀번호가 서로 다릅니다.');
+    if (a.length < 6) return fail('6자 이상으로 정해주세요.');
+
+    btn.disabled = true;
+    msg.style.color = '#5a6977';
+    msg.textContent = '변경하는 중...';
+    const r = await fetchAPI('changePassword', { newPassword: a });
+    btn.disabled = false;
+
+    if (!r || !r.success) return fail((r && r.error) || '변경하지 못했습니다.');
+
+    document.getElementById('firstLoginModal').classList.remove('active');
+    currentUser.firstLogin = false;
+    try { localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser)); } catch (e) {}
+    showNotification('비밀번호가 설정되었습니다.', 'success');
+}
+
 async function changeMyPassword() {
+    // v4.3: LocalStorage 해시가 아니라 Firebase 인증 비밀번호를 바꾼다
     const current = document.getElementById('currentPassword').value;
-    const newPwd = document.getElementById('newPassword').value;
-    const confirm = document.getElementById('newPasswordConfirm').value;
-    
-    if (!current || !newPwd || !confirm) {
-        showNotification('모든 비밀번호 필드를 입력하세요.', 'error');
+    const newPwd  = document.getElementById('newPassword').value;
+    const confirm2 = document.getElementById('newPasswordConfirm').value;
+
+    if (!current || !newPwd || !confirm2) {
+        showNotification('모든 비밀번호 칸을 입력하세요.', 'error');
         return;
     }
-    
-    if (newPwd !== confirm) {
-        showNotification('새 비밀번호가 일치하지 않습니다.', 'error');
+    if (newPwd !== confirm2) {
+        showNotification('새 비밀번호가 서로 다릅니다.', 'error');
         return;
     }
-    
-    // 비밀번호 정책 검증
-    const validation = validatePassword(newPwd);
-    if (!validation.valid) {
-        showNotification('비밀번호 정책 위반: ' + validation.errors.join(', '), 'error');
+    if (newPwd.length < 6) {
+        showNotification('새 비밀번호는 6자 이상이어야 합니다.', 'error');
         return;
     }
-    
-    // 현재 비밀번호 검증
-    const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
-    const userIdx = users.findIndex(u => u.id === currentUser.id);
-    if (userIdx < 0) return;
-    
-    const currentValid = await verifyPassword(current, users[userIdx].passwordHash);
-    if (!currentValid) {
-        showNotification('현재 비밀번호가 올바르지 않습니다.', 'error');
+    if (newPwd === current) {
+        showNotification('지금 쓰고 있는 비밀번호와 같습니다.', 'error');
         return;
     }
-    
-    // 새 비밀번호 해싱 후 저장
-    users[userIdx].passwordHash = await hashPassword(newPwd);
-    users[userIdx].firstLogin = false; // 첫 로그인 플래그 해제
-    users[userIdx].passwordChangedAt = new Date().toISOString();
-    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
-    
-    // 비밀번호 필드 초기화
+
+    showLoading('비밀번호 변경 중...');
+    const r = await fetchAPI('changePassword', { currentPassword: current, newPassword: newPwd });
+    hideLoading();
+
+    if (!r || !r.success) {
+        showNotification((r && r.error) || '변경하지 못했습니다.', 'error');
+        return;
+    }
+
     document.getElementById('currentPassword').value = '';
     document.getElementById('newPassword').value = '';
     document.getElementById('newPasswordConfirm').value = '';
-    
-    showNotification('비밀번호가 성공적으로 변경되었습니다.', 'success');
+    showNotification('비밀번호가 변경되었습니다. 다음 로그인부터 새 비밀번호를 쓰세요.', 'success');
 }
 
 function requestWithdraw() {
@@ -8622,47 +8786,16 @@ function closeTempPasswordModal() {
 }
 
 async function resetUserPassword(userId) {
-    if (!confirm('이 사용자의 비밀번호를 초기화하시겠습니까?\n\n임시 비밀번호가 새로 발급됩니다.')) return;
-    
+    /* v4.3: 구버전은 LocalStorage의 해시만 바꿔서 실제 로그인은 그대로였다.
+       Firebase는 다른 사람의 비밀번호를 브라우저에서 바꿀 수 없으므로
+       (서버 측 Admin SDK가 필요하다) 잘못된 안내를 하느니 막아둔다. */
     const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
-    const userIdx = users.findIndex(u => u.id === userId);
-    if (userIdx < 0) return;
-    
-    const tempPassword = generateTempPassword();
-    users[userIdx].passwordHash = await hashPassword(tempPassword);
-    users[userIdx].firstLogin = true; // 다시 첫 로그인 상태로
-    users[userIdx].passwordResetAt = new Date().toISOString();
-    
-    // 잠금 해제
-    const attempts = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGIN_ATTEMPTS) || '{}');
-    delete attempts[users[userIdx].email];
-    localStorage.setItem(STORAGE_KEYS.LOGIN_ATTEMPTS, JSON.stringify(attempts));
-    
-    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
-    
-    // 임시 비번 모달 표시
-    const user = users[userIdx];
-    lastTempPassword = `이메일: ${user.email}\n임시 비밀번호: ${tempPassword}`;
-    document.getElementById('tempPasswordInfo').innerHTML = `
-        <div style="margin-bottom:10px">
-            <div style="font-size:11px;color:#7f8c8d">이름</div>
-            <div style="font-size:14px;font-weight:600">${user.name}</div>
-        </div>
-        <div style="margin-bottom:10px">
-            <div style="font-size:11px;color:#7f8c8d">이메일</div>
-            <div style="font-size:14px;font-weight:600">${user.email}</div>
-        </div>
-        <div style="margin-bottom:10px">
-            <div style="font-size:11px;color:#7f8c8d">새 임시 비밀번호</div>
-            <div style="font-size:18px;font-weight:bold;color:#e74c3c;letter-spacing:2px">${tempPassword}</div>
-        </div>
-        <div style="background:#fff3cd;color:#856404;padding:10px;border-radius:6px;margin-top:10px;font-size:12px">
-            ⚠️ 이 사용자에게 새 임시 비밀번호를 안내하고, 첫 로그인 후 비밀번호를 변경하도록 알려주세요.
-        </div>
-    `;
-    
-    document.getElementById('tempPasswordModal').classList.add('active');
-    showNotification('비밀번호가 초기화되었습니다.', 'success');
+    const u = users.find(x => x.id === userId);
+    showNotification(
+        (u ? u.name + ' — ' : '') +
+        '비밀번호 초기화는 시스템 관리자에게 문의해 주세요. 화면에서는 처리할 수 없습니다.',
+        'warning'
+    );
 }
 
 
@@ -8674,7 +8807,7 @@ async function checkBackendStatus() {
     if (!statusEl) return;
     
     if (API_CONFIG.URL === 'FIREBASE_BACKEND') {
-        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.2.5)' : '⏳ Firebase 연결 중…';
+        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.3)' : '⏳ Firebase 연결 중…';
         statusEl.style.color = window.fbReady ? '#27ae60' : '#f39c12';
         return;
     }
