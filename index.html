@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="육사교회 예산">
 <meta name="mobile-web-app-capable" content="yes">
-<title>교회 예산 관리 시스템 v4.3</title>
+<title>교회 예산 관리 시스템 v4.4</title>
 <!-- SheetJS for Excel handling -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -368,6 +368,7 @@ body {
 }
 .status-pending-leader { background: #fff3cd; color: #856404; }
 .status-pending-minister { background: #e2d9f3; color: #4a2c7a; }
+.status-pending-committee { background: #e4f0d9; color: #3d5c1f; }
 .status-pending-finance { background: #d1ecf1; color: #0c5460; }
 .status-pending-chair { background: #e2d9f3; color: #432874; }
 .status-approved { background: #d4edda; color: #155724; }
@@ -1632,7 +1633,7 @@ document.dispatchEvent(new Event('firebase-ready'));
     <div class="login-box">
         <div class="logo"><img src="data:image/png;base64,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" alt="육사교회"></div>
         <h1 class="login-title">교회 예산 관리 시스템</h1>
-        <p class="login-subtitle">v4.3 - Firebase 백엔드 (실시간)</p>
+        <p class="login-subtitle">v4.4 - Firebase 백엔드 (실시간)</p>
 
         <div id="loginForm">
             <div class="form-group">
@@ -1702,7 +1703,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 <div id="mainApp" class="main-app">
     <div class="header">
         <div class="header-left">
-            <h1><img class="brand-mark" src="data:image/png;base64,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" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.3</span></h1>
+            <h1><img class="brand-mark" src="data:image/png;base64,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" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.4</span></h1>
             <p id="currentUserInfo"></p>
         </div>
         <div class="header-right">
@@ -2267,6 +2268,7 @@ document.dispatchEvent(new Event('firebase-ready'));
                         <select id="newUserRole">
                             <option value="member">부서원</option>
                             <option value="leader">부서장</option>
+                            <option value="comChair">위원장</option>
                             <option value="minister">교역자</option>
                             <option value="finance">재정부장</option>
                             <option value="financeChair">재정위원장</option>
@@ -2469,6 +2471,12 @@ const FB_MINISTER_DEPTS = ['cadet', 'edu_kid', 'edu_elem', 'edu_mid', 'edu_youth
 function fbDeptNeedsMinister(deptId) {
     return FB_MINISTER_DEPTS.includes(deptId);
 }
+/* v4.4: 위원장 결재 단계
+   재정위원회만 예외다 — 그 위원장이 곧 전 부서 최종 결재자이므로
+   같은 사람이 두 번 결재하는 일이 없도록 건너뛴다. */
+function fbDeptNeedsCommittee(deptId) {
+    return deptId !== FINANCE_DEPT_ID;
+}
 function fbGetMinisterDepts(user) {
     if (!user) return [];
     if (Array.isArray(user.departments) && user.departments.length > 0) return user.departments;
@@ -2649,6 +2657,7 @@ async function fetchAPI(action, params = {}) {
                 requestDate: now,
                 status: isFinanceDept ? 'pending-chair' : 'pending-leader',
                 leaderApproval: null,
+                committeeApproval: null,
                 ministerApproval: null,
                 financeApproval: isFinanceDept
                     ? { approvedBy: cu.name, approvedDate: now, note: '재정위원회 자체 신청' }
@@ -2677,13 +2686,33 @@ async function fetchAPI(action, params = {}) {
             if (cu.role === 'leader' && r.status === 'pending-leader') {
                 if (r.department !== cu.department)
                     return { success:false, error:'본인 부서 신청만 승인 가능합니다.' };
+                const needsCom = fbDeptNeedsCommittee(r.department);
                 const needsMin = fbDeptNeedsMinister(r.department);
-                const next = needsMin ? 'pending-minister' : 'pending-finance';
+                const next = needsCom ? 'pending-committee'
+                           : (needsMin ? 'pending-minister' : 'pending-finance');
+                const where = needsCom ? '위원장에게 전달'
+                           : (needsMin ? '교역자에게 전달' : '재정부장에게 전달');
                 history.push({ action:'approved', by:cu.name, byId:cu.id, date:now,
-                    details: needsMin ? '부서장 승인 (교역자에게 전달)' : '부서장 승인 (재정 부서로 전달)' });
+                    details: '부서장 승인 (' + where + ')' });
                 await updateDoc(ref, {
                     status: next,
                     leaderApproval: { approvedBy: cu.name, approvedDate: now },
+                    history
+                });
+                return { success:true, newStatus: next };
+            }
+
+            // v4.4: 위원장 결재
+            if ((cu.role === 'comChair' || cu.role === 'admin') && r.status === 'pending-committee') {
+                if (cu.role === 'comChair' && r.department !== cu.department)
+                    return { success:false, error:'본인 위원회 신청만 승인 가능합니다.' };
+                const needsMin = fbDeptNeedsMinister(r.department);
+                const next = needsMin ? 'pending-minister' : 'pending-finance';
+                history.push({ action:'approved', by:cu.name, byId:cu.id, date:now,
+                    details: '위원장 승인 (' + (needsMin ? '교역자에게 전달' : '재정부장에게 전달') + ')' });
+                await updateDoc(ref, {
+                    status: next,
+                    committeeApproval: { approvedBy: cu.name, approvedDate: now },
                     history
                 });
                 return { success:true, newStatus: next };
@@ -3222,6 +3251,7 @@ const ROLE_NAMES = {
     member: '부서원',
     leader: '부서장',
     minister: '교역자',
+    comChair: '위원장',
     finance: '재정부장',
     financeChair: '재정위원장',
     admin: '관리자'
@@ -3233,7 +3263,7 @@ const ROLE_NAMES = {
 
 // 보고서 메뉴 접근 가능 여부
 function canAccessReport() {
-    return ['leader', 'minister', 'finance', 'financeChair', 'admin'].includes(currentUser.role);
+    return ['leader', 'comChair', 'minister', 'finance', 'financeChair', 'admin'].includes(currentUser.role);
 }
 
 // 전체 부서 보고서 가능 여부 (부서장/교역자는 본인 담당 부서만)
@@ -3243,7 +3273,7 @@ function canViewAllDepartmentsReport() {
 
 // 예산 현황 엑셀 다운로드 가능 여부 (부서장 이상)
 function canDownloadBudgetExcel() {
-    return ['leader', 'minister', 'finance', 'financeChair', 'admin'].includes(currentUser.role);
+    return ['leader', 'comChair', 'minister', 'finance', 'financeChair', 'admin'].includes(currentUser.role);
 }
 
 // 양식 다운로드 가능 여부 (관리자/재정위원장만)
@@ -3700,6 +3730,7 @@ function isPendingStatus(status) {
 function getStatusText(status) {
     const map = {
         'pending-leader': '부서장 검토 중',
+        'pending-committee': '위원장 검토 중',
         'pending-minister': '교역자 검토 중',
         'pending-finance': '재정부장 검토 중',
         'pending-chair': '재정위원장 검토 중',
@@ -3808,26 +3839,28 @@ function showLogin() {
    ============================================ */
 const LOGIN_DOMAIN = '@test.com';
 const LOGIN_GROUPS = [
-    ['운영위원회',          [['부서원','steering_member'],   ['부서장','steering_leader']]],
-    ['예배위원회',          [['부서원','worship_member'],    ['부서장','worship_leader']]],
-    ['선교양육위원회',       [['부서원','mission_edu_member'],['부서장','mission_edu_leader']]],
-    ['교육위원회(본부)',     [['부서원','edu_hq_member'],     ['부서장','edu_hq_leader']]],
-    ['교육위원회(유치부)',   [['부서원','edu_kinder_member'], ['부서장','edu_kinder_leader']]],
-    ['교육위원회(초등부)',   [['부서원','edu_elem_member'],   ['부서장','edu_elem_leader']]],
-    ['교육위원회(중고등부)', [['부서원','edu_teen_member'],   ['부서장','edu_teen_leader']]],
-    ['교육위원회(청년부)',   [['부서원','edu_youth_member'],  ['부서장','edu_youth_leader']]],
-    ['생도위원회',          [['부서원','cadet_member'],      ['부서장','cadet_leader']]],
-    ['신우위원회',          [['부서원','shinwoo_member'],    ['부서장','shinwoo_leader']]],
-    ['관리위원회',          [['부서원','manage_member'],     ['부서장','manage_leader']]],
-    ['찬양위원회',          [['부서원','praise_member'],     ['부서장','praise_leader']]],
-    ['경조위원회',          [['부서원','condolence_member'], ['부서장','condolence_leader']]],
-    ['감사위원회',          [['부서원','audit_member'],      ['부서장','audit_leader']]],
-    ['여전도회',            [['부서원','women_member'],      ['부서장','women_leader']]],
-    ['남선교회',            [['부서원','men_member'],        ['부서장','men_leader']]],
-    ['재정위원회',          [['재정부장','finance'],         ['재정위원장','chair']]],
-    ['교역자 · 관리자',      [['담임목사','senior_pastor'],   ['교역자1','minister1'],
-                             ['교역자2','minister2'],        ['교역자3 (예비)','minister3'],
-                             ['관리자','admin']]]
+    ['운영위원회',       [['부서원','steering_member'], ['부서장','steering_leader'], ['위원장','steering_chair']]],
+    ['예배위원회',       [['부서원','worship_member'], ['부서장','worship_leader'], ['위원장','worship_chair']]],
+    ['선교양육위원회',     [['부서원','mission_edu_member'], ['부서장','mission_edu_leader'], ['위원장','mission_edu_chair']]],
+    ['교육위원회(본부)',   [['부서원','edu_hq_member'], ['부서장','edu_hq_leader'], ['위원장','edu_hq_chair']]],
+    ['교육위원회(유치부)',  [['부서원','edu_kinder_member'], ['부서장','edu_kinder_leader'], ['위원장','edu_kinder_chair']]],
+    ['교육위원회(초등부)',  [['부서원','edu_elem_member'], ['부서장','edu_elem_leader'], ['위원장','edu_elem_chair']]],
+    ['교육위원회(중고등부)', [['부서원','edu_teen_member'], ['부서장','edu_teen_leader'], ['위원장','edu_teen_chair']]],
+    ['교육위원회(청년부)',  [['부서원','edu_youth_member'], ['부서장','edu_youth_leader'], ['위원장','edu_youth_chair']]],
+    ['생도위원회',       [['부서원','cadet_member'], ['부서장','cadet_leader'], ['위원장','cadet_chair']]],
+    ['신우위원회',       [['부서원','shinwoo_member'], ['부서장','shinwoo_leader'], ['위원장','shinwoo_chair']]],
+    ['관리위원회',       [['부서원','manage_member'], ['부서장','manage_leader'], ['위원장','manage_chair']]],
+    ['찬양위원회',       [['부서원','praise_member'], ['부서장','praise_leader'], ['위원장','praise_chair']]],
+    ['경조위원회',       [['부서원','condolence_member'], ['부서장','condolence_leader'], ['위원장','condolence_chair']]],
+    ['감사위원회',       [['부서원','audit_member'], ['부서장','audit_leader'], ['위원장','audit_chair']]],
+    ['여전도회',        [['부서원','women_member'], ['부서장','women_leader'], ['위원장','women_chair']]],
+    ['남선교회',        [['부서원','men_member'], ['부서장','men_leader'], ['위원장','men_chair']]],
+    ['재정위원회',      [['재정부장','finance'], ['재정위원장','chair']]],
+    ['교역자 · 관리자',  [['담임목사','senior_pastor'],
+                         ['교역자1 (교육위원회)','minister1'],
+                         ['교역자2 (신우위원회)','minister2'],
+                         ['교역자3 (예비)','minister3'],
+                         ['관리자','admin']]]
 ];
 
 function initLoginSelects() {
@@ -4054,8 +4087,7 @@ async function showMainApp() {
     // v3.8: 시트에서 최신 데이터 동기화 (옵션 A 핵심)
     await syncFromSheet();
 
-    document.getElementById('currentUserInfo').textContent = 
-        `${getDepartmentName(currentUser.department)} · ${ROLE_NAMES[currentUser.role]}`;
+    document.getElementById('currentUserInfo').textContent = describeUserScope(currentUser);
     document.getElementById('userBadge').textContent = currentUser.name;
     
     const roleBadge = document.getElementById('roleBadge');
@@ -4069,7 +4101,7 @@ async function showMainApp() {
     const reportMenu = document.getElementById('menuReport');
 
     // 승인 메뉴: 부서장, 교역자, 재정담당자, 재정위원장
-    if (['leader', 'minister', 'finance', 'financeChair'].includes(currentUser.role)) {
+    if (['leader', 'comChair', 'minister', 'finance', 'financeChair'].includes(currentUser.role)) {
         approvalMenu.style.display = 'flex';
     } else {
         approvalMenu.style.display = 'none';
@@ -5119,6 +5151,8 @@ function canEditRequest(request) {
         request.status === 'pending-leader') return true;
     
     // 재정부장: 재정부장 검토 중 / 재정위원장: 재정위원장 검토 중
+    if (currentUser.role === 'comChair' && request.status === 'pending-committee'
+        && request.department === currentUser.department) return true;
     if (currentUser.role === 'finance' && request.status === 'pending-finance') return true;
     if (currentUser.role === 'financeChair' && request.status === 'pending-chair') return true;
     
@@ -5149,6 +5183,11 @@ function renderApproval() {
         );
         const deptNames = myDepts.map(d => getDepartmentName(d)).join(', ');
         subtitle.textContent = `교역자 검토 - ${deptNames || '담당 부서'}`;
+    } else if (currentUser.role === 'comChair') {
+        filtered = requests.filter(r =>
+            r.department === currentUser.department && r.status === 'pending-committee'
+        );
+        subtitle.textContent = `위원장 검토 - ${getDepartmentName(currentUser.department)}`;
     } else if (currentUser.role === 'finance') {
         filtered = requests.filter(r => r.status === 'pending-finance');
         subtitle.textContent = '재정부장 검토 (전 부서)';
@@ -5202,9 +5241,11 @@ function renderApprovalCard(request) {
     let approveBtnText;
     if (currentUser.role === 'leader') {
         // 교역자 결재 필요 부서면 교역자로, 아니면 재정으로
-        approveBtnText = departmentNeedsMinister(request.department) 
-            ? '승인 → 교역자에게' 
-            : '승인 → 재정부서로';
+        approveBtnText = '승인 → 위원장에게';
+    } else if (currentUser.role === 'comChair') {
+        approveBtnText = departmentNeedsMinister(request.department)
+            ? '승인 → 교역자에게'
+            : '승인 → 재정부장에게';
     } else if (currentUser.role === 'minister') {
         approveBtnText = '승인 → 재정부장에게';
     } else if (currentUser.role === 'finance') {
@@ -5280,6 +5321,7 @@ async function approveRequest(id) {
             
             const newStatus = apiResult.newStatus;
             const NEXT_MSG = {
+                'pending-committee': '승인 완료! 위원장에게 전달되었습니다.',
                 'pending-minister': '승인 완료! 교역자에게 전달되었습니다.',
                 'pending-finance':  '승인 완료! 재정부장에게 전달되었습니다.',
                 'pending-chair':    '승인 완료! 재정위원장에게 전달되었습니다.',
@@ -6227,6 +6269,9 @@ function showDetailModal(id) {
     const canApproveAsLeader = currentUser.role === 'leader' &&
                                 request.department === currentUser.department &&
                                 request.status === 'pending-leader';
+    const canApproveAsComChair = currentUser.role === 'comChair' &&
+                                request.department === currentUser.department &&
+                                request.status === 'pending-committee';
     const canApproveAsMinister = currentUser.role === 'minister' &&
                                 getMinisterDepartments(currentUser).includes(request.department) &&
                                 request.status === 'pending-minister';
@@ -6236,7 +6281,7 @@ function showDetailModal(id) {
                                 request.status === 'pending-chair';
     const canApproveAsAdmin = currentUser.role === 'admin' &&
                                 String(request.status || '').startsWith('pending');
-    const canApprove = canApproveAsLeader || canApproveAsMinister ||
+    const canApprove = canApproveAsLeader || canApproveAsComChair || canApproveAsMinister ||
                        canApproveAsFinance || canApproveAsChair || canApproveAsAdmin;
     
     // 처리 이력 HTML
@@ -8443,6 +8488,27 @@ function saveMyInfo() {
     showMyPage(); // 새로 표시
 }
 
+/**
+ * v4.4: 머리말에 쓸 소속 표기
+ *  담임목사처럼 교회 전체를 보는 사람은 한 부서에 가두지 않는다.
+ *  여러 부서를 맡은 교역자는 담당 부서 수를 함께 보여준다.
+ */
+function describeUserScope(u) {
+    if (!u) return '';
+    const role = ROLE_NAMES[u.role] || u.role;
+    if (u.role === 'minister') {
+        if (u.viewScope === 'all') return `${u.position || role} · 교회 전체`;
+        const d = getMinisterDepartments(u);
+        if (d.length > 1) return `${getDepartmentName(d[0])} 외 ${d.length - 1}개 · ${role}`;
+        if (d.length === 1) return `${getDepartmentName(d[0])} · ${role}`;
+        return `담당 부서 미배정 · ${role}`;
+    }
+    if (u.role === 'finance' || u.role === 'financeChair' || u.role === 'admin') {
+        return `${role} · 전 부서`;
+    }
+    return `${getDepartmentName(u.department)} · ${role}`;
+}
+
 /* v4.3: 최초 로그인 비밀번호 설정 */
 function openFirstLoginModal() {
     const m = document.getElementById('firstLoginModal');
@@ -8807,7 +8873,7 @@ async function checkBackendStatus() {
     if (!statusEl) return;
     
     if (API_CONFIG.URL === 'FIREBASE_BACKEND') {
-        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.3)' : '⏳ Firebase 연결 중…';
+        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.4)' : '⏳ Firebase 연결 중…';
         statusEl.style.color = window.fbReady ? '#27ae60' : '#f39c12';
         return;
     }
