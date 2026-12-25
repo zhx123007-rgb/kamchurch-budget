@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="육사교회 예산">
 <meta name="mobile-web-app-capable" content="yes">
-<title>교회 예산 관리 시스템 v4.4</title>
+<title>교회 예산 관리 시스템 v4.6</title>
 <!-- SheetJS for Excel handling -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
@@ -1633,7 +1633,7 @@ document.dispatchEvent(new Event('firebase-ready'));
     <div class="login-box">
         <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAa60lEQVR42u19eZgV5ZX3Oe/7VtVd+/a+N9BAA7KvguICBgiCfolJfDKToJ+C+jhMzEQziZmMZsaYGDUzSUYTMPFzy2MkziSuIIooYGRrFhsQsGmgaXqD3rtv36WW9z3fH9V9aXqjaSBChnruc6Hq3q6u+tV5z/mdtRH++Pdweet7Y5chuAzQZYAu5CY+31+PgIiAgJ27AADU+SkBEQGdOvC/ACAEZIgISECSiEiSlEAKSMFpQCAgA2TAOCDnnT+iXMT+9gBiiAyYAlLKkY4FygFkwI2Q7k83gulGMKj50jQfQwQARdRoR8N2tMEMN5jhVisipQmkgAngOmOCASpQiuiSBwgBGDICUNJSjgnIUnypE5OvmJE6YnLysNFJOfnetFQjoLPeL8NSTpPZXhVrLG2rLWk5tqPpyN6W483RJkUKhMG4jgCKFF3YW7gwPAgBOTKHHLBjAFgYyluYPWlh7uSZaUVZnuRBn/ZkvGV7Y9m7NSXvnthT3loNQKB5BQpJ6gItvfMPEAIw5FLZYMe8RvCm3CnfHHbdvOwJfuHp9fuOkq12NCqtVivikAQAgTyk+31cD2k+wXivPxVx4utP7PvDsY9W13wSM8OgeTnTFEm6yAHiyKSSYEfSfGl3FM65p2j+qGBut++E7dj+1srdzeX7Wo4fCp+oijU1Wu0RaZmORaAAAIEZQvdzPU0P5HtTRwWzJyQPmZpSOC5UENS83c52KFzzu7L3Xyzf2BhtBM3PGZekLkaAEBEBldXu0wP/WLTgn0YvzvOluRrXVb3HI/Xv1+5558Se7Y2Hq6MN4FgA4BopYAyAAeKp0xEBKFAKSIKSAABCz/Olz0wbuSh70vycSUP8GV1PXh1t/K/SNb8pWxe12pkeICA6Tyr8/ADEkUtpgrS/POSqxyZ944pQfuLqHZLvVO968eim9XWfhmMtgAhcR6ZxZB1MBxL30vEvdr65FMllSZIUKRukBURBb/K8zPF3DL9+Ud40gTwB08HWqh/ueeWN41uBa5wbkuRFAZBA7pjh/GDWf0y5/etDZwOAQ1IgjzrmS0c3rDi87tOmcgAC4eVMABARqUEpVOaKKaBUDjgxAByfWrh85IL/O3yuTxjuLwWAVys2//Mnv68KnxRG0DlnjM4JIEREAmWFvzR09ooZ9+R6Uyzl6EwQ0AtHNjx54I3SlgrgGhOe82uPT7EHJw7SHp089Ptjv3zniLkI6F5ATax5+Y7fvVmxmelBQjiX5cbhaxMGy/0YKUnKemzK7b+ZcXdQ8zokNSa21Jd+Y8svf33w7UY7xnU/Mn4h6K+7NhkXTHjq4y1vHd+yvu7TMUn5wwKZDsmQ5vu7odcYwlhf+wkAMsYHfQGDBIgjU44Z4Pofr/nu3SPnWcrhyCTRQ3tW3VW88nh7HdeDyNiFZnEEkICpIlzzYvmmuLTmZo3nyCzlzMkaNymlcE3VDtMxOdcGh9FgAOLIpBPP9aasnvuv87MnxqVlcO1QuPaWj55YdeQD0Hyc6/ICQ9MTJs51QvZxza4P6g5cmzk20xOKS2tC8pAbsiesrdnVZrUPDqOzBshFJ9+btv4L/z45ZVhc2h6uv1296+aNjx1qrRKeJHXBSO0ZFx0ACN1X0Vb9SsXHY0MF40IFcWkP82cszpv+ZmVxqxUeBEZnBxBDphwz25P8wbxHxiTlxqXt4dozh99fsuVXMSW55j0vlvVcNkXEhSfqmKuOfZTtTZmVXhSXdrY3eVHetD8f3xq2IuwsMToLgBgiKBng+tq5D01KGeqi88TBN+8vfoZpXmRcnVcKey6ixBhH5KsrPvbqvjmZY12Mrssc+2rFx7ZykDE67wAhAAeU0vzv6773hazxcWl5uP7Ewbd+sPN5YQQV4Ocb1uqplQBQCGNd5Xav7p+TOTYuraH+jLHJQ1aVb+RMO/8ACeSO1fbY1DvuGnFDTNperj9zeP39xSuFniQBLip0usCEghvrKrdm+zNmpRfFpD0+VGAI4/2q7UJ4B0hWBwQQRy6t8OKhV6+cfpcpHQ/X1tR8smTzL7nmVRcrOglR4lxfXbV9elrR2FCeKZ05WWN3th4vbTrChWcgV84GonpIWjmBzOevvFeS0rk4Ej6xZMuvADkhu5jR6eCTyAD5ki2/OhI+oXMhST1/5b05gUySFuvqHg8aIARU0nxq2rJMT0iScpTzzW1Pt8TDjOsXiVY+k11TjOst8fA3tz3tKEeSyvSEnpq2TEkzkSwYPEAcubTabxo6+2sFM1035+F9/7O9dq8w/J+7RR/4JkkKw7+9du/D+/5HZ8JSztcKZt40dLa02jnywQOEAKQcr+7/xeQlikhnYkfj4ScPvMaNJKkuGXQ6MFKSG0lPHnhtR+NhnQlF9IvJS7y6n5SDgwaII1d2ZPmoG4uCOQqUJHXf7hdJSUAkuMQ2AgBEUvK+3S9KUgpUUTBn+agblR3pX4hYP6pHKjvFl/69MTdJUgL5y8f+sv3EXq755aWgenpbaIpr/u0n9r587C8CuST1vTE3pfjSpbL7UUasH5+L7OjS4XPdJERMWo/s/zNyww0bX6IbgUJuPLL/zzFpAUCWJ3np8LlkR93w5lkAhACSHI+RtLxoARFxZL8v31TefIwJz18nXXfhPDUmPOXNx35fvokjI6LlRQs8RpKkPjUR61t8Yovzpg4PZBGArZxfHnoXuX5Ji08XIdJ/eehdWzkEMDyQtThvKtmxvoSI9ePL3Fk4hwAY4ru1e0qbjuKZxMfNu3NkXV8MB8DG4PxnurteQzchQuEpbTr6bu0ehkgAdxbOAejT7LDeDqGU1pBQ/g1Z490jzx3dgEDYNy4COUNGJJVjSTsqrUjHy44paROQe6E4gGSsi+m5LiUn3uUaoqeXRQACINBzRze4uzdkjR8SypfSYr2patFH0Ce+OGeyl+sAUBVtXH9yHwlvr7yZI5PSdpw4MO4zgjme5ExPKCg8HNFWssWJ1cVaa+MtttUOACC8fSf2kJQjpQUAwDVgGvTtxHQTiq4nREAiOSN9TIYRlKQYoq3kRw2llnI6q2tAkSLhXX9yX1W0Md+X5uX64pzJKw++yQxD9WC/vQCkgAD5jTmT3d33TuyJxFq4kdSDOiMCSDOcFci6tWDBwtwpE5KHZHuSu1UixKRVHW3c0XTkrepdb1bvjJntTPd3wxoBSTl5/vQrkvIA4Ej7yfLwCWSiL0dP2lE4dQaELulWRCTH+vnkJddnXuEeMaVV8Na36uOtiRMSAGciEmt578SeZcNvAIAbcyav/Gx1r/696MXzUnbIlzorvcg98k5NCSJib1KqpPXdcV99cOyXMzxJiRVun06yPVwbGcwZGcz5+6HXlLbV/HDPK69VbGa6r6s648gcJ3ZL7rSnpy8FgJ8eeOOhXc9zI9RXVuuG3GnJmk+CYsDandj6k/u7QRl1LEXKISWQtTtmT6ARCBHfqSlxAZqVXhTypbZa7Yjdn4roqd6kY09JHpphJAFAuxPf2lhGXO+GLiIqO77yynvvLZoPAA5JABTIGCLrjZjaSjLE0Um5f772n+/xJD1b+g7XA6evNbTJcSXLUna/doj+35V3F/oz3b0TsZaCt7/lkMIuipYhMmQMiPWh0RQQcX1rY1m7Ew8IT4aRNCV56MbaEqZpkugMEgTKuTJthLu7v7WyNtqIXOv2wKUVuWnIVfcWzbeV5Mg4cgT4uP6zj+oOHIs2tthRqaTGRboWGBXImpc7eWxSHgFIUgzw6WlL15/YV95+knWeFjteyJB11OVBf4522I5JUm4qtdWODo4QIddqo437WytnphUBwJVpIzZW7+xJqUUvuQFkk5OHubu7msrBMTk3HJBd1xeQurVgliJCBABCwH/Zu+rxva92ZNgTD40IEL3CeOHqf/r6kKsBQIIymLgxZ8qKg28wbiiQACDdDP3paRzZt5JmyDiyhHGEQWYEmeOYu5rKXYAmJw+D3sJbrKfDAtwYHcxxd/e2Hu/D8WOBDtXYgcWGkwfAjoHmRyPA9ADXA0wPgB4AzR+LNGxrKEtkZhRRqKtaBfAg15CLTlgFokDuQY49+H2nkJ+22M+FECRucHQwB7jR08KK7taEZJLuz/OlukfKwrXAuuOKgEByd/PRr+TPcJTkjBPQSzP/4d+9KduajjZY7THlKFICWZIwso2kBSPnPTz+q+4Dd03vzpZjgBwRwLGHJ+W9e/2DiihZ97vnXz5ywdcLZjFkCzc9caStmgm9ywInAUzrUHMIABpyDZmjJODZ59EYKwvXurt5vtQk3d9mRxFPy1OLbnablMwwgql6wK39qoo2AXZPbEtSqHmfLXv/H0YuyPOmuGpodFLuqmseiEur0QxHpS1JaYz7uZ7hSXLjCYqUJNIYX39i34c1nzDNJ4kAyOBiZKfAuluaEUwzggBgcNG99JWUVzPcMioXEJ8wvNyISRNA9EWd3BoaV/IS90JAgLwq2uQoKRhP1QMZRrDNCiPjXdV0jwWsVLoR1JgAgFY72mi1A4puDgYBIdPqYs03bfzpZ23VGuMMUZKylKMzLc+XVhTMHpOUOyKQle1NAUBT2a7i0Bhfd2LP323+heqwOOQauAazrd5sa3fi7vkj0qw32xrMtm6MARFAyfRO+FzzlKL7040gKNXPUrOVQ8pRyqEuvIEIAEWj1e6qeY0J9zxnWGJAKqj5OtiEtCLS6im6DBGAhO4raa64at2/fmvUwtsKrxsVzO1VX7p6lIh2NB3+3eH1L5RvVIA84fdy/Wikfuza79tmeGnRF/9z6u0A8OtD7z2+94+akdRktQM/tb5cCzsykOWGBBmiIsWRFQWzDjWXIxi9ShACZnpCHJEzLS6tNid2ykIiRKQVlVYaAAAENR+QQkDoc4kBAFBqJ0CtVsSUVg/dTsqxwWWyyFrM8E92v/ST/a9NTBk2LaVwdFJunjctSfNyRJtksxWpijbtb63c0XTkaEslSBM0PyBKJwYAgAyYkKTqzTaIt4XdgwARx2yJt/Z6q0BydvooAFCgGHAFxABmpRetqdjc00K7R0Kab/v8nzikNMbfrtl9219+wXVfR1UsMlNarVakwJcGAKmaD3q4nKK3Z97xHcctbD9NdkkgLwxl886oq+th2ko2WZE1tSVraks4MoEMARSQo5QChYAG18akDmfIEqUNCBiTVkW0AQA1FA4TolMAOSIyIVDY5Jym+0Ch8CzOnep61In3RTlTfiRelX2EYhAxWfcTEAIGNW83KSMip9NyccRzKiR3PaYMX3Lx/J8kaV4F1LXHgnUhd50Sd+oXul0EXdW8QL6l4dC17z+EXKfeeFA3y8CRKTs6I3Pc1JRCBcSQERBDpoCmpAyblTFm28l9XPNR3xfv5ofPQ7dPgmsL7DOYQ6fTNoasi69Mna9TdTCuoHVdBeTicHaPRz409ssMkTr4N7oigIA/GncLkTq9UPbUwygLn9jfWlUWPnGsva7bVxAxIbmSzuSsunGypk7yHtL9BtfjjtmVGjDEBGHp+oMJzcZO9xOoSw9P4iNXnfc8T1+bzoQVa7515Lyb86a5ihkA2uxYkuZ1udXCnMl3jlr4wsG3Pf4MeXrFUJsdnb3+4fp4G+eaIgXC47JBl/QZwgh1XkaTHe0ZORM9/YxwJ0A+rvu5HrfNU/eLLGzHnzj4lodrrmm0pTk3a8LE5KGJWtxXKjY3mG0aE5Y0p6WOvCZjjLsYEeD1quLKSANnwlKOYOxIex2cyVFAQMG4FWuenjXu2Rl3KyIAJCBLOXduX/nSrOV+YSCgIrVi2tLqaOO649uA6z1c0z4EhMDPdV/n98N2tKe30UMHMdZghm3laEyENF+aHmiMNSPyjr4tZG127Ac7n3PDdiBtiDc/ev0PJiYPlaQYcgK6d+dz4YZDoAcg1njb1DuuyRgjSXFgiPgve/5YWrkNjCAIAwAAOWjefrP7SCTtWOvCgqtenv3tkOZzm6gEsLeqd71WuvZL+TNuH3atBMURPVx/67oHH9j14m9LV3dbadipTVQ3VkxOmh4IaT6XKzWYYWCs3yVGAMjrzXCT1Z7lSRaM5/tSD7UcO40aIGqeJFJOvj/zxuxJMTtyVfqoBG0DgPtH3ViVP0PnumlHv5g7FQB457pfNmJuaXpRqzTfqNoJHS1jqr8aYyWzjKQfT7/r7pHz3BgFAjDAiGP+cM8qZgQe3rPq5typybrPFSwN+W9m3FUQyGizY/3rzQRpyPeluu0gTVZ7vRkG5N3krJcl1mZFqqNNbjqsKJjzoVLdKIYiknZ0cvLQFdOXdguDIuAjE27t6Xy7//nemJsBoDxS96fj22CgXjj9n/wZLufgiK75+9au5w83H9O8ycfDNcu2P/Patd91JQsB2uzYS0c2PD7ltoFofVCqqNPLqY42tVkR6FEwzHoJ90qztNOFmxga0tf5TelYyolJyyHp2iz33VaO1flKfJSg/A7JFisyIGCIGBMnIvWLNv3MUg65rgHyH+377xcPvSeMoC1trgdeP/bRPcW/dY0RR7Z85/Of1e0PuEt4AFviBkvDtSDNns4A642tqpKWY+7utNRCEEavHExnXGfCy3WBvCOCh8iQaUzona/ERwn0BfKBR3AkKaEHd9cdeHDPKxrjMcdcvuPZR0te4YbfZXeSFDeCz5a+M//DH5e31/328Po/HHkfPcmOOnP+ToICYUxLLXR3S1qOdfoZZwyYMVHceMTdHRcqyPGl1UYbWZegoiICYWxtLLt50+OyC13svT4EAAFWzLh7iC+t/2qrhErqSikdkkwP/Kp0jY/rq2s+2Vt/kBtJXTWXi9EHNbsnvvegpSTX/LLT6e0/caakneNLGxcqcI8UNx6B3tIEomcsErj2SUtFvdmWYSQFhOeqtKLXw7WsS1iagABFXbx5deXJAcpCePKSTiPQJz5GZwuQl+tdVaoCQBSP7VkFXOuGzimM9EC7HQNEhmKAfTEkravSigLCAwD1ZtsnLRVwemS5TwliTGuNNm1rKLs5bxoALMqd/Fr5Jup+Z4QomK6dsTbWxYT3G/eTpEB41tbuadj6FALsbakC4e0KBAEJI6j6tnqSFCKHAbNzAiSiRbkdqa1tDWWt0aae+ag+EoeAiuTa2hIXoC9mT/J7kyOOhaeXBbmGY4AASVLuCwl7PiUCAqaVhWvKWo4BEDAduN5N2p0z1dx0+sADKmmWyvF7k7+YPck9sra2BEgyQDUQX8zl42tqS2LSIoB8X9q8rAnoxBgOfkxDQPNyZAbXOLJA782rhEwTekDoQSZ0OLfaUDrlD1LP58GQoROblzUh35dGADFpraktAeHpNXXce2aVc/14a9WHJz9dlDsVAJYNn/tmxeZzueSP60ur/U22khrjiTBwTxFwzlNtjYfrDFFHAQCuL9Kj+QWXDZ/r7n548tPjrVVc770wTPQlhAD0QvnGxblTFdHCnEmjU4cfaqlgwjir+iDqfF+y5b9OxTMQgV2ofn0iAq4/UPL7dCOgSCGgTbLFiSVSDwyRnPjo1OELcya5/uML5Ruh79IM0afO07xrqncfbT9Z6M/UmLh/1MJ7tz7NhBdgMOWbyLSe+uJC9fwg+6SxDNw8BwEggjC6JI2Yktb9oxZqTBDR0faTa6p3o+btS/33WR/EUcTNthVl6xBRkrq98PrClGHKiQ+uNqUzJEY9I2EXpD5IGFz3c83PdT/XfAl0GKJy4oUpw24vvF6SQsQVZeviZhtHQWdboyhJoeZ7/uiGk/EWl5v827ivkjTxUpioo4gSdvP04hhG0vy3cV91K3tOxlueP7oBNV8/PjPr55lzpjVHG37+2WqOzCG5ZNi1M7MnSjvC8ZKcOsSRSTsyM3vikmHXOiQ5sp9/tro52sBZfx1krP8Cdab5VxxaWxauZcA4sqen3oGMAxFeaui40Vlk/Ompd3BkDFhZuHbFobVMO0PLAOvfBiETMSvyQMnLDNFSzoy0kd8f+xVptnHGLzHxYVyabd8f+5UZaSMt5TDEB0pejlkRZILOpVdDkuR6YHXF5j9Vbne7HB6dcOvMnImOGeHIL53FxR0zMjNn4qMTbnU7Tv5UuX11xWauB87YccIG1OHIjW/veq4u3sqRCSb+MOu+ZE9QSYtdCsqIIVPSSvYE/zDrPsEER1YXb/32rucYN85Pv5giQq7XttctLX6GI7OkMyKY/fLV3wGS2FsA5SJTPYikgOTLV39nRDDbkg5HtrT4mdr2OuT6QEjvgDoOCUgIT2ljmaF552SNjUl7bCgvy5v6dsVfBPfQRYwOB5RWeOWsf/zG0NkxaXu49rMDbzxz8C3RS03qufWsEpDgxvs1u6akjRgfKohLa1Z6kVf3r6vcJoROF58cISBHcKz2x6ff9Z3RN8al5eX6m9U77972a6H55YBbBs6mbx4Rka2uKv5C9sSh/oy4tOdkjvXqvnWV2xjX8WLqkWKICCSt9senL3vwii+50w+KGw/fsulxB5EuRFt4p9XnpmOurt55U970bG+yi1G2P311VTER9M+4/po2S0mblLNy1vLvjF7k9vd/1lazcMOjTVZkgKpnkJMXCIhzLWy1v1lZvChvmovRrPSiaakj3qvZHTXDQvuc24EE49JqTzUCr17z3W8OuyaBzvwPHqmJN/M+gj7nc3aHi1GrFX69ctvszCuG+TPi0hoXKrilYObu5vKKlgoUHv55dEO7DpCKt16dNf7tOT+8On2UO/1gW2PZ4o0/rY418c6s/AWf/uJi1GZFXq34+IpQ/oTkIZZyMj2h2wvn2ABb6g8oaXJudK/Ov6BTLJFLO8oAHhz/tZeuui/Tk2Qpx+Da61XFX/noyUYrMjh0Bj8/iIAY10zlvHrsI4Npc7LGuQcX5Eyanz2xNFxT0VrpNvVfUJhcaJRjkh2dnTVu1dX33zlirls3xJH9bP9r9xSvtADPpYN98BOoCAgZYyjWVxWXtB6/LnNcSPNZyhkWyLxzxA1DAlmlbdX1kToXSres8Tx6nhwZIirHJDs2OpT/5NQ7npq+bIg/3VKOxkRNrPm2rU+t+OxtpvmBsXMZ0XV5yNvlMYGXB03CxT9o8vKo0svDbi+PS/4rA9Rz4DacGrg95BwHbsPfwMDtfka2gzzrke3wtzqyvWtY0m0uRORM8yWG/rfa0VYzfKT/of9McK4lhv4rUupv+K8idCuaQeQo+Bn/bIT8/CIE4vOfMUYAQJf/Mgtc/tM1lwH6X7n9f79RQ2iaBvrQAAAAAElFTkSuQmCC" alt="육사교회"></div>
         <h1 class="login-title">교회 예산 관리 시스템</h1>
-        <p class="login-subtitle">v4.4 - Firebase 백엔드 (실시간)</p>
+        <p class="login-subtitle">v4.6 - Firebase 백엔드 (실시간)</p>
 
         <div id="loginForm">
             <div class="form-group">
@@ -1703,7 +1703,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 <div id="mainApp" class="main-app">
     <div class="header">
         <div class="header-left">
-            <h1><img class="brand-mark" src="data:image/png;base64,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" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.4</span></h1>
+            <h1><img class="brand-mark" src="data:image/png;base64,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" alt="">교회 예산 관리 시스템 <span style="font-size:14px;color:#0C8B4E">v4.6</span></h1>
             <p id="currentUserInfo"></p>
         </div>
         <div class="header-right">
@@ -1889,7 +1889,7 @@ document.dispatchEvent(new Event('firebase-ready'));
 
                     <div class="form-group">
                         <label>사용 예정일 *</label>
-                        <input type="date" id="reqUsageDate" required>
+                        <input type="date" id="reqUsageDate" required onchange="onUsageDateChange()">
                     </div>
 
                     <div style="display: flex; gap: 10px;">
@@ -1952,6 +1952,7 @@ document.dispatchEvent(new Event('firebase-ready'));
                     </div>
                 </div>
 
+                <div class="filter-tabs" id="budgetYearTabs"></div>
                 <div id="budgetStatusContent"></div>
             </div>
 
@@ -2466,17 +2467,48 @@ const apiCache = new Map();
 // ---- Firebase 모듈 (window에 로드됨: firebase_init.js에서 설정) ----
 // fb.auth, fb.db, fb.authFns, fb.dbFns 로 접근
 
-// 교역자 결재 필요 부서 (v3.9 로직 유지)
-const FB_MINISTER_DEPTS = ['cadet', 'edu_kid', 'edu_elem', 'edu_mid', 'edu_youth', 'shinwoo'];
+/* 교역자 결재가 필요한 부서
+   v4.5 수정: edu_kid·edu_mid는 Firestore에 없는 옛 ID였고 edu_hq가 빠져 있었다.
+   그 탓에 교육위 본부·유치부·중고등부가 교역자 결재를 건너뛰었다. */
+const FB_MINISTER_DEPTS = ['cadet', 'edu_hq', 'edu_kinder', 'edu_elem',
+                           'edu_teen', 'edu_youth', 'shinwoo'];
 function fbDeptNeedsMinister(deptId) {
     return FB_MINISTER_DEPTS.includes(deptId);
 }
-/* v4.4: 위원장 결재 단계
+/* v4.5: 위원장 결재 단계
    재정위원회만 예외다 — 그 위원장이 곧 전 부서 최종 결재자이므로
    같은 사람이 두 번 결재하는 일이 없도록 건너뛴다. */
 function fbDeptNeedsCommittee(deptId) {
     return deptId !== FINANCE_DEPT_ID;
 }
+/* v4.6: 첫 결재자의 직책명은 부서마다 다르다 (권한은 모두 leader로 같다) */
+const LEADER_TITLES = {
+    audit: '감사부장', condolence: '경조부장',
+    women: '부장', men: '부장', tf75: '부장', mcf: '총무'
+};
+function leaderTitle(deptId) { return LEADER_TITLES[deptId] || '부서장'; }
+function roleTitle(user) {
+    return user.role === 'leader' ? leaderTitle(user.department) : (ROLE_NAMES[user.role] || user.role);
+}
+
+/* v4.6: 예산 연도
+   budgetItems에 year가 없으면 26년도에 등록한 자료다.
+   신청은 사용 예정일이 속한 해의 예산을 쓴다. */
+const LEGACY_BUDGET_YEAR = 2026;
+function thisYear() { return new Date().getFullYear(); }
+function budgetYearOf(item) { return Number(item && item.year) || LEGACY_BUDGET_YEAR; }
+function requestYear(r) {
+    const m = /^(\d{4})-/.exec((r && r.usageDate) || '');
+    if (m) return Number(m[1]);
+    return r && r.requestDate ? new Date(r.requestDate).getFullYear() : thisYear();
+}
+let viewYear = null;                       // 예산 현황 화면에서 고른 연도 (null = 올해)
+function activeYear() { return viewYear || thisYear(); }
+function formYear() {                      // 신청서: 사용 예정일의 해
+    const el = document.getElementById('reqUsageDate');
+    return requestYear({ usageDate: el ? el.value : '' });
+}
+
 function fbGetMinisterDepts(user) {
     if (!user) return [];
     if (Array.isArray(user.departments) && user.departments.length > 0) return user.departments;
@@ -2693,7 +2725,7 @@ async function fetchAPI(action, params = {}) {
                 const where = needsCom ? '위원장에게 전달'
                            : (needsMin ? '교역자에게 전달' : '재정부장에게 전달');
                 history.push({ action:'approved', by:cu.name, byId:cu.id, date:now,
-                    details: '부서장 승인 (' + where + ')' });
+                    details: leaderTitle(r.department) + ' 승인 (' + where + ')' });
                 await updateDoc(ref, {
                     status: next,
                     leaderApproval: { approvedBy: cu.name, approvedDate: now },
@@ -2702,7 +2734,7 @@ async function fetchAPI(action, params = {}) {
                 return { success:true, newStatus: next };
             }
 
-            // v4.4: 위원장 결재
+            // v4.5: 위원장 결재
             if ((cu.role === 'comChair' || cu.role === 'admin') && r.status === 'pending-committee') {
                 if (cu.role === 'comChair' && r.department !== cu.department)
                     return { success:false, error:'본인 위원회 신청만 승인 가능합니다.' };
@@ -2824,7 +2856,8 @@ async function fetchAPI(action, params = {}) {
                 const b = docSnap.data();
                 list.push({
                     code: b.code, deptId: b.deptId, category: b.category,
-                    name: b.name, amount: b.amount, status: b.status || 'normal'
+                    name: b.name, amount: b.amount, status: b.status || 'normal',
+                    year: budgetYearOf(b), note: b.note || ''
                 });
             });
             return { success:true, data: list };
@@ -2942,18 +2975,18 @@ async function syncMasterData() {
     // 3) 사업 → 예산계획 산출
     const bSnap = await getDocs(collection(db, 'budgetItems'));
     if (bSnap.size > 0) {
-        const year = new Date().getFullYear();
         const sums = {};
         bSnap.forEach(bs => {
             const v = bs.data();
             if (!v.deptId || !v.category) return;
-            const key = v.deptId + '||' + v.category;
+            const key = budgetYearOf(v) + '||' + v.deptId + '||' + v.category;
             sums[key] = (sums[key] || 0) + (Number(v.amount) || 0);
         });
         const plans = Object.keys(sums).map(key => {
-            const [departmentId, categoryId] = key.split('||');
+            const [y, departmentId, categoryId] = key.split('||');
+            const year = Number(y);
             return {
-                id: 'p_' + departmentId + '_' + categoryId,
+                id: 'p_' + year + '_' + departmentId + '_' + categoryId,
                 year, departmentId, categoryId,
                 amount: sums[key]
             };
@@ -2974,7 +3007,7 @@ function updateSubmitButtonLabel() {
     if (!btn || !currentUser) return;
     btn.textContent = (currentUser.department === FINANCE_DEPT_ID)
         ? '재정위원장에게 제출'
-        : '부서장에게 제출';
+        : leaderTitle(currentUser.department) + '에게 제출';
 }
 
 function refreshMasterSelects() {
@@ -3022,7 +3055,8 @@ async function syncFromSheet(silent = false) {
             window.BUDGET_ITEMS_MASTER_SYNCED = itemsResult.data.map(b => ({
                 code: b.code, dept: b.deptId, category: b.category,
                 name: b.name, amount: Number(b.amount) || 0,
-                status: b.status || 'normal', note: ''
+                status: b.status || 'normal', note: b.note || '',
+                year: budgetYearOf(b)
             }));
             console.log('[Sync] 사업마스터 동기화:', itemsResult.data.length, '개');
         }
@@ -3266,9 +3300,12 @@ function canAccessReport() {
     return ['leader', 'comChair', 'minister', 'finance', 'financeChair', 'admin'].includes(currentUser.role);
 }
 
-// 전체 부서 보고서 가능 여부 (부서장/교역자는 본인 담당 부서만)
+// 전체 부서 보고서 가능 여부
+//  v4.5: 재정위원회(재정부장·재정위원장)·관리자, 그리고 담임목사만.
+//        부서장·위원장·담당 교역자는 본인 소관 부서만 본다.
 function canViewAllDepartmentsReport() {
-    return ['finance', 'financeChair', 'admin'].includes(currentUser.role);
+    return ['finance', 'financeChair', 'admin'].includes(currentUser.role)
+        || canSeeWholeChurch(currentUser);
 }
 
 // 예산 현황 엑셀 다운로드 가능 여부 (부서장 이상)
@@ -3287,8 +3324,19 @@ function canUploadBudget() {
 }
 
 // 부서장이 본인 부서만 볼 수 있는지
+/* v4.5: 요청한 부서를 본인 열람 범위 안으로 되돌린다.
+   전 부서 권한(담임목사·재정부장·재정위원장·관리자)이 없으면
+   'all'이나 남의 부서를 지정해도 본인 소관으로 눌러쓴다. */
+function clampDeptFilter(deptFilter) {
+    const scope = getVisibleDepartments(currentUser);
+    if (scope === null) return deptFilter;
+    if (!scope.length) return currentUser.department || deptFilter;
+    return scope.includes(deptFilter) ? deptFilter : scope[0];
+}
+
 function isLeaderOnlyOwnDepartment() {
-    return currentUser.role === 'leader';
+    // v4.5: 위원장도 본인 위원회만 (부서장과 동일 범위)
+    return currentUser.role === 'leader' || currentUser.role === 'comChair';
 }
 
 // v3.9: 교역자가 담당하는 부서 ID 목록 반환
@@ -3727,7 +3775,8 @@ function isPendingStatus(status) {
     return String(status || '').startsWith('pending');
 }
 
-function getStatusText(status) {
+function getStatusText(status, deptId) {
+    if (status === 'pending-leader') return leaderTitle(deptId) + ' 검토 중';
     const map = {
         'pending-leader': '부서장 검토 중',
         'pending-committee': '위원장 검토 중',
@@ -3753,13 +3802,12 @@ function showNotification(message, type = 'success') {
 // ============================================
 // 예산 계산 (핵심 함수!)
 // ============================================
-function getBudgetStatus(departmentId, categoryId) {
+function getBudgetStatus(departmentId, categoryId, year = activeYear()) {
     const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
     const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
     
-    const currentYear = new Date().getFullYear();
     const plan = plans.find(p => 
-        p.year === currentYear && 
+        p.year === year && 
         p.departmentId === departmentId && 
         p.categoryId === categoryId
     );
@@ -3768,7 +3816,8 @@ function getBudgetStatus(departmentId, categoryId) {
     
     const deptRequests = requests.filter(r => 
         r.department === departmentId && 
-        r.category === categoryId
+        r.category === categoryId &&
+        requestYear(r) === year
     );
     
     const approved = deptRequests
@@ -3791,15 +3840,14 @@ function getBudgetStatus(departmentId, categoryId) {
     };
 }
 
-function getDepartmentBudgetSummary(departmentId) {
+function getDepartmentBudgetSummary(departmentId, year = activeYear()) {
     const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
     const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
-    const currentYear = new Date().getFullYear();
-    
-    const deptPlans = plans.filter(p => p.year === currentYear && p.departmentId === departmentId);
+
+    const deptPlans = plans.filter(p => p.year === year && p.departmentId === departmentId);
     const totalBudget = deptPlans.reduce((sum, p) => sum + p.amount, 0);
     
-    const deptRequests = requests.filter(r => r.department === departmentId);
+    const deptRequests = requests.filter(r => r.department === departmentId && requestYear(r) === year);
     const approved = deptRequests
         .filter(r => r.status === 'approved')
         .reduce((sum, r) => sum + r.amount, 0);
@@ -3812,10 +3860,10 @@ function getDepartmentBudgetSummary(departmentId) {
              usageRate: totalBudget > 0 ? ((approved / totalBudget) * 100).toFixed(1) : '0' };
 }
 
-function getAllDepartmentsSummary() {
+function getAllDepartmentsSummary(year = activeYear()) {
     return DEPARTMENTS.map(d => ({
         ...d,
-        ...getDepartmentBudgetSummary(d.id)
+        ...getDepartmentBudgetSummary(d.id, year)
     }));
 }
 
@@ -3851,10 +3899,12 @@ const LOGIN_GROUPS = [
     ['신우위원회',       [['부서원','shinwoo_member'], ['부서장','shinwoo_leader'], ['위원장','shinwoo_chair']]],
     ['관리위원회',       [['부서원','manage_member'], ['부서장','manage_leader'], ['위원장','manage_chair']]],
     ['찬양위원회',       [['부서원','praise_member'], ['부서장','praise_leader'], ['위원장','praise_chair']]],
-    ['경조위원회',       [['부서원','condolence_member'], ['부서장','condolence_leader'], ['위원장','condolence_chair']]],
-    ['감사위원회',       [['부서원','audit_member'], ['부서장','audit_leader'], ['위원장','audit_chair']]],
-    ['여전도회',        [['부서원','women_member'], ['부서장','women_leader'], ['위원장','women_chair']]],
-    ['남선교회',        [['부서원','men_member'], ['부서장','men_leader'], ['위원장','men_chair']]],
+    ['경조위원회',       [['부서원','condolence_member'], ['경조부장','condolence_leader'], ['위원장','condolence_chair']]],
+    ['감사위원회',       [['부서원','audit_member'], ['감사부장','audit_leader'], ['위원장','audit_chair']]],
+    ['여전도회',        [['부서원','women_member'], ['부장','women_leader'], ['위원장','women_chair']]],
+    ['남선교회',        [['부서원','men_member'], ['부장','men_leader'], ['위원장','men_chair']]],
+    ['75주년 TF',       [['부서원','tf75_member'], ['부장','tf75_leader'], ['위원장','tf75_chair']]],
+    ['MCF',            [['부서원','mcf_member'], ['총무','mcf_leader'], ['위원장','mcf_chair']]],
     ['재정위원회',      [['재정부장','finance'], ['재정위원장','chair']]],
     ['교역자 · 관리자',  [['담임목사','senior_pastor'],
                          ['교역자1 (교육위원회)','minister1'],
@@ -4091,7 +4141,7 @@ async function showMainApp() {
     document.getElementById('userBadge').textContent = currentUser.name;
     
     const roleBadge = document.getElementById('roleBadge');
-    roleBadge.textContent = ROLE_NAMES[currentUser.role];
+    roleBadge.textContent = roleTitle(currentUser);
     roleBadge.className = 'role-badge role-' + currentUser.role;
 
     // 역할별 메뉴 제어
@@ -4227,8 +4277,8 @@ function renderSidebarBudget() {
     const card = document.getElementById('sidebarBudgetCard');
     
     if (canSeeWholeChurch(currentUser)) {
-        // 전체 예산 표시
-        const allDepts = getAllDepartmentsSummary();
+        // 전체 예산 표시 (항상 올해)
+        const allDepts = getAllDepartmentsSummary(thisYear());
         const totalBudget = allDepts.reduce((s, d) => s + d.totalBudget, 0);
         const totalApproved = allDepts.reduce((s, d) => s + d.approved, 0);
         const usageRate = totalBudget > 0 ? ((totalApproved / totalBudget) * 100).toFixed(0) : 0;
@@ -4244,8 +4294,8 @@ function renderSidebarBudget() {
             </div>
         `;
     } else {
-        // 부서 예산 표시
-        const summary = getDepartmentBudgetSummary(currentUser.department);
+        // 부서 예산 표시 (항상 올해)
+        const summary = getDepartmentBudgetSummary(currentUser.department, thisYear());
         card.innerHTML = `
             <div class="budget-label">${getDepartmentName(currentUser.department)} 연간 예산</div>
             <div class="budget-amount">${formatMoney(summary.totalBudget)}</div>
@@ -4263,6 +4313,7 @@ function renderSidebarBudget() {
 // 뷰 전환
 // ============================================
 function switchView(viewId) {
+    viewYear = null;   // v4.6: 다른 화면은 언제나 올해 기준
     ['dashboardView','newRequestView','requestsView','approvalView','budgetStatusView','budgetPlanView','reportView','notifSettingsView','notifLogView','myPageView','userManageView']
         .forEach(id => {
             const el = document.getElementById(id);
@@ -4386,11 +4437,14 @@ function renderDashboard() {
             recentList.map(r => renderRequestCard(r, false)).join('') :
             '<div class="empty-state"><div class="empty-icon">📋</div><p>아직 신청 내역이 없습니다</p></div>';
 
-    } else if (currentUser.role === 'leader') {
-        // 부서장 대시보드
-        subtitle.textContent = `${getDepartmentName(currentUser.department)} 부서장 대시보드`;
+    } else if (currentUser.role === 'leader' || currentUser.role === 'comChair') {
+        /* 부서장 · 위원장 대시보드 — v4.5
+           위원장은 교회 전체가 아니라 본인 위원회만 본다.
+           대기 건수도 각자 결재할 차례인 단계만 센다. */
+        const myStage = currentUser.role === 'comChair' ? 'pending-committee' : 'pending-leader';
+        subtitle.textContent = `${getDepartmentName(currentUser.department)} ${roleTitle(currentUser)} 대시보드`;
         const deptRequests = requests.filter(r => r.department === currentUser.department);
-        const pending = deptRequests.filter(r => r.status === 'pending-leader').length;
+        const pending = deptRequests.filter(r => r.status === myStage).length;
         
         statsGrid.innerHTML = `
             <div class="stat-card warning clickable" onclick="goToApproval()">
@@ -4430,8 +4484,8 @@ function renderDashboard() {
         const totalApproved = requests.filter(r => r.status === 'approved').length;
         
         const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
-        const totalBudget = plans.filter(p => p.year === new Date().getFullYear()).reduce((s, p) => s + p.amount, 0);
-        const usedBudget = requests.filter(r => r.status === 'approved').reduce((s, r) => s + r.amount, 0);
+        const totalBudget = plans.filter(p => p.year === thisYear()).reduce((s, p) => s + p.amount, 0);
+        const usedBudget = requests.filter(r => r.status === 'approved' && requestYear(r) === thisYear()).reduce((s, r) => s + r.amount, 0);
         
         statsGrid.innerHTML = `
             <div class="stat-card warning clickable" onclick="goToApproval()">
@@ -4517,9 +4571,9 @@ function renderDashboard() {
         subtitle.textContent = `${ROLE_NAMES[currentUser.role]} 대시보드 - 전체 현황`;
         
         const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
-        const totalBudget = plans.filter(p => p.year === new Date().getFullYear()).reduce((s, p) => s + p.amount, 0);
-        const usedBudget = requests.filter(r => r.status === 'approved').reduce((s, r) => s + r.amount, 0);
-        const pendingAmount = requests.filter(r => r.status.startsWith('pending')).reduce((s, r) => s + r.amount, 0);
+        const totalBudget = plans.filter(p => p.year === thisYear()).reduce((s, p) => s + p.amount, 0);
+        const usedBudget = requests.filter(r => r.status === 'approved' && requestYear(r) === thisYear()).reduce((s, r) => s + r.amount, 0);
+        const pendingAmount = requests.filter(r => r.status.startsWith('pending') && requestYear(r) === thisYear()).reduce((s, r) => s + r.amount, 0);
         
         statsGrid.innerHTML = `
             <div class="stat-card info clickable" onclick="goToBudgetStatus()">
@@ -4653,7 +4707,7 @@ function updateBudgetStatus() {
         return;
     }
     
-    const status = getBudgetStatus(currentUser.department, categoryId);
+    const status = getBudgetStatus(currentUser.department, categoryId, formYear());
     
     let balanceClass = 'balance-ok';
     let availableText = `${formatMoney(status.available)}`;
@@ -4666,7 +4720,7 @@ function updateBudgetStatus() {
     
     display.innerHTML = `
         <div class="budget-status-box">
-            <h4>💡 ${getCategoryName(categoryId)} 예산 현황</h4>
+            <h4>💡 ${formYear()}년 ${getCategoryName(categoryId)} 예산 현황</h4>
             <div class="budget-status-row">
                 <span>연간 계획</span>
                 <span><strong>${formatMoney(status.totalBudget)}</strong></span>
@@ -4720,6 +4774,7 @@ function updateBusinessOptions() {
     const matchingItems = MASTER.filter(item =>
         item.dept === currentUser.department &&
         item.category === categoryId &&
+        budgetYearOf(item) === formYear() &&
         item.amount > 0  // 0원 항목(삭제/이관)은 제외
     );
     
@@ -4752,11 +4807,21 @@ function updateBusinessOptions() {
     businessInfo.innerHTML = '';
 }
 
-function calculateUsedForItem(code) {
+// v4.6: 사용 예정일의 해가 바뀌면 그 해 예산과 사업 목록으로 다시 그린다
+let lastFormYear = null;
+function onUsageDateChange() {
+    const y = formYear();
+    if (y === lastFormYear) return;
+    lastFormYear = y;
+    updateBudgetStatus();
+    updateBusinessOptions();
+}
+
+function calculateUsedForItem(code, year = formYear()) {
     // 해당 사업 코드로 신청된 금액 합계 (승인 + 검토 중)
     const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
     const used = requests
-        .filter(r => r.businessCode === code && (r.status === 'approved' || isPendingStatus(r.status)))
+        .filter(r => r.businessCode === code && requestYear(r) === year && (r.status === 'approved' || isPendingStatus(r.status)))
         .reduce((sum, r) => sum + (r.amount || 0), 0);
     return used;
 }
@@ -4825,7 +4890,7 @@ function checkBudgetLimit() {
         return;
     }
     
-    const status = getBudgetStatus(currentUser.department, categoryId);
+    const status = getBudgetStatus(currentUser.department, categoryId, formYear());
     
     if (amount > status.available) {
         warningDiv.innerHTML = `
@@ -4872,7 +4937,7 @@ document.getElementById('budgetRequestForm').addEventListener('submit', async fu
     }
 
     // 잔액 초과 확인
-    const status = getBudgetStatus(currentUser.department, category);
+    const status = getBudgetStatus(currentUser.department, category, formYear());
     if (amount > status.available) {
         if (!confirm(`잔액을 초과합니다. 그래도 신청하시겠습니까?\n(승인 과정에서 반려될 수 있습니다)`)) {
             return;
@@ -4897,7 +4962,7 @@ document.getElementById('budgetRequestForm').addEventListener('submit', async fu
         // 온라인 모드
         if (apiResult.success) {
             invalidateCache('getRequests');
-            showNotification('예산 신청이 부서장에게 전달되었습니다!', 'success');
+            showNotification(currentUser.department === FINANCE_DEPT_ID ? '예산 신청이 재정위원장에게 전달되었습니다!' : `예산 신청이 ${leaderTitle(currentUser.department)}에게 전달되었습니다!`, 'success');
             renderSidebarBudget();
             showDashboard();
             return;
@@ -4950,7 +5015,7 @@ document.getElementById('budgetRequestForm').addEventListener('submit', async fu
         });
     });
 
-    showNotification('예산 신청이 부서장에게 전달되었습니다!', 'success');
+    showNotification(currentUser.department === FINANCE_DEPT_ID ? '예산 신청이 재정위원장에게 전달되었습니다!' : `예산 신청이 ${leaderTitle(currentUser.department)}에게 전달되었습니다!`, 'success');
     renderSidebarBudget();
     showDashboard();
 });
@@ -5019,7 +5084,7 @@ function filterRequests(filter) {
 
 function renderRequestCard(request, showActions) {
     const statusClass = `status-${request.status}`;
-    const statusText = getStatusText(request.status);
+    const statusText = getStatusText(request.status, request.department);
     
     // v3: 권한 체크
     const isMine = request.requestedBy === currentUser.id;
@@ -5031,7 +5096,7 @@ function renderRequestCard(request, showActions) {
     if (request.leaderApproval) {
         approvalInfo += `
             <div style="background:#d4edda;padding:10px;border-radius:8px;margin-top:10px;font-size:13px;color:#155724">
-                ✓ 부서장 승인: ${request.leaderApproval.approvedBy} 
+                ✓ ${leaderTitle(request.department)} 승인: ${request.leaderApproval.approvedBy} 
                 (${new Date(request.leaderApproval.approvedDate).toLocaleDateString('ko-KR')})
             </div>
         `;
@@ -5174,7 +5239,7 @@ function renderApproval() {
         filtered = requests.filter(r => 
             r.department === currentUser.department && r.status === 'pending-leader'
         );
-        subtitle.textContent = `부서장 1차 검토 - ${getDepartmentName(currentUser.department)}`;
+        subtitle.textContent = `${leaderTitle(currentUser.department)} 1차 검토 - ${getDepartmentName(currentUser.department)}`;
     } else if (currentUser.role === 'minister') {
         // v3.9: 교역자는 담당 부서의 pending-minister 신청만
         const myDepts = getMinisterDepartments(currentUser);
@@ -5206,7 +5271,7 @@ function renderApproval() {
 }
 
 function renderApprovalCard(request) {
-    const status = getBudgetStatus(request.department, request.category);
+    const status = getBudgetStatus(request.department, request.category, requestYear(request));
     const isOverBudget = request.amount > status.available + request.amount;
     
     let budgetWarning = '';
@@ -5287,7 +5352,7 @@ function renderApprovalCard(request) {
             ${budgetWarning}
             ${request.leaderApproval ? `
                 <div style="background:#d4edda;padding:10px;border-radius:8px;margin:10px 0;font-size:13px;color:#155724">
-                    ✓ 부서장 승인 완료: ${request.leaderApproval.approvedBy}
+                    ✓ ${leaderTitle(request.department)} 승인 완료: ${request.leaderApproval.approvedBy}
                 </div>
             ` : ''}
             ${request.ministerApproval ? `
@@ -5668,7 +5733,23 @@ function confirmCancelRequest() {
 // ============================================
 // 예산 현황 (전체 보기)
 // ============================================
+/** v4.6: 등록된 예산 연도 목록 (올해 포함) */
+function budgetYears() {
+    const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
+    return [...new Set([thisYear(), ...plans.map(p => p.year)])].sort();
+}
+function renderYearTabs() {
+    const box = document.getElementById('budgetYearTabs');
+    if (!box) return;
+    const ys = budgetYears();
+    box.innerHTML = ys.length < 2 ? '' : ys.map(y =>
+        `<button class="filter-tab ${y === activeYear() ? 'active' : ''}" onclick="setViewYear(${y})">${y}년</button>`
+    ).join('');
+}
+function setViewYear(y) { viewYear = y; renderBudgetStatus(); }
+
 function renderBudgetStatus() {
+    renderYearTabs();
     const subtitle = document.getElementById('budgetStatusSubtitle');
     const content = document.getElementById('budgetStatusContent');
 
@@ -5677,15 +5758,15 @@ function renderBudgetStatus() {
 
     if (scope === null) {
         // 전체 조회 권한 — 통합 매트릭스 뷰
-        subtitle.textContent = '전 부서 통합 예산 현황';
+        subtitle.textContent = `${activeYear()}년 전 부서 통합 예산 현황`;
         content.innerHTML = renderIntegratedBudgetView();
     } else if (scope.length <= 1) {
         const dept = scope[0] || currentUser.department;
-        subtitle.textContent = `${getDepartmentName(dept)} 예산 상세 현황`;
+        subtitle.textContent = `${activeYear()}년 ${getDepartmentName(dept)} 예산 상세 현황`;
         content.innerHTML = renderDetailedDepartmentStatus(dept);
     } else {
         // v4.2: 여러 부서를 담당하는 교역자
-        subtitle.textContent = `담당 부서 예산 현황 (${scope.length}개)`;
+        subtitle.textContent = `${activeYear()}년 담당 부서 예산 현황 (${scope.length}개)`;
         content.innerHTML = scope.map(d => renderDetailedDepartmentStatus(d)).join('');
     }
 }
@@ -5694,7 +5775,7 @@ function renderBudgetStatus() {
 // v3.4: 통합 매트릭스 뷰 (재정/재정위원장/관리자용)
 // ============================================
 function renderIntegratedBudgetView() {
-    const currentYear = new Date().getFullYear();
+    const currentYear = activeYear();
     
     // 1. 전체 통계 계산
     const allDepts = DEPARTMENTS.map(d => ({
@@ -6052,7 +6133,7 @@ function renderDetailedDepartmentStatus(departmentId) {
 // ============================================
 function renderBudgetPlan() {
     const content = document.getElementById('budgetPlanContent');
-    const currentYear = new Date().getFullYear();
+    const currentYear = activeYear();
     
     let html = `
         <div class="info-display">
@@ -6135,8 +6216,9 @@ function closeBudgetPlanModal() {
 }
 
 function saveBudgetPlan() {
-    const plans = [];
     const currentYear = new Date().getFullYear();
+    const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]')
+        .filter(p => p.year !== currentYear);
     
     DEPARTMENTS.forEach(d => {
         CATEGORIES.forEach(cat => {
@@ -6256,8 +6338,8 @@ function showDetailModal(id) {
     if (!request.history) request.history = [];
     
     const statusClass = `status-${request.status}`;
-    const statusText = getStatusText(request.status);
-    const budgetStatus = getBudgetStatus(request.department, request.category);
+    const statusText = getStatusText(request.status, request.department);
+    const budgetStatus = getBudgetStatus(request.department, request.category, requestYear(request));
     
     // 권한 체크
     const isMine = request.requestedBy === currentUser.id;
@@ -6530,7 +6612,7 @@ function closeEditModal() {
 }
 
 function updateEditBudgetStatus(request) {
-    const budgetStatus = getBudgetStatus(request.department, request.category);
+    const budgetStatus = getBudgetStatus(request.department, request.category, requestYear(request));
     
     // 자기 자신의 현재 금액은 pending에서 제외
     const myPending = budgetStatus.pending - request.amount;
@@ -6576,7 +6658,7 @@ function checkEditBudgetLimit() {
         return;
     }
     
-    const budgetStatus = getBudgetStatus(request.department, request.category);
+    const budgetStatus = getBudgetStatus(request.department, request.category, requestYear(request));
     const myPending = budgetStatus.pending - request.amount;
     const available = budgetStatus.totalBudget - budgetStatus.approved - myPending;
     
@@ -6617,7 +6699,7 @@ async function saveEditRequest() {
     if (!request) return;
     
     // 한도 체크
-    const budgetStatus = getBudgetStatus(request.department, request.category);
+    const budgetStatus = getBudgetStatus(request.department, request.category, requestYear(request));
     const myPending = budgetStatus.pending - request.amount;
     const available = budgetStatus.totalBudget - budgetStatus.approved - myPending;
     
@@ -6717,21 +6799,23 @@ function downloadBudgetStatusExcel() {
         return;
     }
     
-    const currentYear = new Date().getFullYear();
+    const currentYear = activeYear();
     const wb = XLSX.utils.book_new();
     
-    // v3.3: 부서장은 본인 부서만, 그 외는 전체
-    const isLeader = isLeaderOnlyOwnDepartment();
-    const targetDepts = isLeader ? 
-        DEPARTMENTS.filter(d => d.id === currentUser.department) : 
-        DEPARTMENTS;
-    
-    const titlePrefix = isLeader ? 
-        `${getDepartmentName(currentUser.department)} 예산 현황` : 
-        '교회 예산 현황 보고서';
+    // v4.5: 열람 범위대로만 담는다 (부서장·위원장·담당 교역자는 본인 소관만)
+    const scope = getVisibleDepartments(currentUser);
+    const targetDepts = scope === null
+        ? DEPARTMENTS
+        : DEPARTMENTS.filter(d => scope.includes(d.id));
+
+    const titlePrefix = scope === null
+        ? '교회 예산 현황 보고서'
+        : (scope.length === 1
+            ? `${getDepartmentName(scope[0])} 예산 현황`
+            : `담당 부서 예산 현황 (${scope.length}개)`);
     
     // === 시트 1: 부서별 예산 현황 (요약) ===
-    const summaryData = [[titlePrefix], [`${currentYear}년 기준`], [`생성일: ${new Date().toLocaleDateString('ko-KR')}`], [`다운로드: ${currentUser.name} (${ROLE_NAMES[currentUser.role]})`], []];
+    const summaryData = [[titlePrefix], [`${currentYear}년 기준`], [`생성일: ${new Date().toLocaleDateString('ko-KR')}`], [`다운로드: ${currentUser.name} (${roleTitle(currentUser)})`], []];
     summaryData.push(['부서', '연간 계획(원)', '승인 완료(원)', '검토 중(원)', '잔액(원)', '집행률(%)']);
     
     let totalBudget = 0, totalApproved = 0, totalPending = 0;
@@ -6795,6 +6879,8 @@ function downloadBudgetStatusExcel() {
         requests = requests.filter(r => r.department === currentUser.department);
     }
     
+    requests = requests.filter(r => requestYear(r) === currentYear);
+    
     const reqData = [['예산 신청 내역'], [`${currentYear}년 기준`], []];
     reqData.push(['신청일', '부서', '항목', '신청자', '금액(원)', '사용 목적', '사용 예정일', '상태', '비고']);
     
@@ -6811,7 +6897,7 @@ function downloadBudgetStatusExcel() {
             r.amount,
             r.purpose,
             r.usageDate,
-            getStatusText(r.status),
+            getStatusText(r.status, r.department),
             note
         ]);
     });
@@ -7064,6 +7150,17 @@ function initReportView() {
             deptSelect.appendChild(opt);
         }
         deptSelect.disabled = true; // 변경 불가
+    } else {
+        // v4.5: 담당 교역자 등 — 본인 소관 부서만 고르게 한다 (이전엔 목록이 비었다)
+        const scope = getVisibleDepartments(currentUser) || [];
+        scope.forEach(id => {
+            const d = DEPARTMENTS.find(x => x.id === id);
+            if (!d) return;
+            const opt = document.createElement('option');
+            opt.value = d.id; opt.textContent = d.name;
+            deptSelect.appendChild(opt);
+        });
+        deptSelect.disabled = scope.length <= 1;
     }
     
     // v3.3: 부서장에게 안내 메시지
@@ -7079,11 +7176,13 @@ function initReportView() {
         }
     }
     
-    if (isLeaderOnlyOwnDepartment()) {
+    if (!canViewAllDepartmentsReport()) {
+        const scope = getVisibleDepartments(currentUser) || [];
+        const where = scope.length ? scope.map(getDepartmentName).join(', ') : '배정된 부서';
         infoMessage.style.display = 'block';
         infoMessage.style.background = '#e7f3ff';
         infoMessage.style.borderLeft = '4px solid #3498db';
-        infoMessage.innerHTML = `🔐 <strong>권한 안내:</strong> 부서장은 <strong>${getDepartmentName(currentUser.department)}</strong> 보고서만 조회/다운로드 가능합니다.`;
+        infoMessage.innerHTML = `🔐 <strong>권한 안내:</strong> <strong>${where}</strong> 보고서만 조회/다운로드 가능합니다.`;
     } else {
         infoMessage.style.display = 'none';
     }
@@ -7117,10 +7216,8 @@ function getReportData() {
     const { year, startDate, endDate } = getReportPeriod();
     let deptFilter = document.getElementById('reportDepartment').value;
     
-    // v3.3: 부서장은 본인 부서만 강제 (안전장치)
-    if (isLeaderOnlyOwnDepartment()) {
-        deptFilter = currentUser.department;
-    }
+    // v4.5: 열람 범위 밖 부서는 본인 소관으로 되돌림 (안전장치)
+    deptFilter = clampDeptFilter(deptFilter);
     
     const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
     const plans = JSON.parse(localStorage.getItem(STORAGE_KEYS.BUDGET_PLANS) || '[]');
@@ -7227,10 +7324,8 @@ function generateReport() {
     const data = getReportData();
     let deptFilter = document.getElementById('reportDepartment').value;
     
-    // v3.3: 부서장은 본인 부서로 강제
-    if (isLeaderOnlyOwnDepartment()) {
-        deptFilter = currentUser.department;
-    }
+    // v4.5: 열람 범위 밖 부서는 본인 소관으로 되돌림 (안전장치)
+    deptFilter = clampDeptFilter(deptFilter);
     
     const deptName = deptFilter === 'all' ? '전체 부서' : getDepartmentName(deptFilter);
     
@@ -7242,7 +7337,7 @@ function generateReport() {
             <div style="text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:2px solid #0C8B4E">
                 <h2 style="color:#2c3e50;margin-bottom:8px">교회 예산 집행 보고서</h2>
                 <p style="color:#7f8c8d;font-size:14px">${year}년 ${label} · ${deptName}</p>
-                <p style="color:#95a5a6;font-size:12px;margin-top:5px">생성일: ${new Date().toLocaleDateString('ko-KR')} · ${currentUser.name} (${ROLE_NAMES[currentUser.role]})</p>
+                <p style="color:#95a5a6;font-size:12px;margin-top:5px">생성일: ${new Date().toLocaleDateString('ko-KR')} · ${currentUser.name} (${roleTitle(currentUser)})</p>
             </div>
             
             <!-- 요약 통계 -->
@@ -7413,10 +7508,8 @@ function downloadReportExcel() {
     const data = getReportData();
     let deptFilter = document.getElementById('reportDepartment').value;
     
-    // v3.3: 부서장은 본인 부서로 강제 (안전장치)
-    if (isLeaderOnlyOwnDepartment()) {
-        deptFilter = currentUser.department;
-    }
+    // v4.5: 열람 범위 밖 부서는 본인 소관으로 되돌림 (안전장치)
+    deptFilter = clampDeptFilter(deptFilter);
     
     const deptName = deptFilter === 'all' ? '전체부서' : getDepartmentName(deptFilter);
     
@@ -8401,7 +8494,7 @@ function showMyPage() {
             </div>
             <div style="padding:10px;background:#f8f9fa;border-radius:6px">
                 <div style="font-size:11px;color:#95a5a6">역할</div>
-                <div style="font-weight:600;color:#0C8B4E">${ROLE_NAMES[user.role]}</div>
+                <div style="font-weight:600;color:#0C8B4E">${roleTitle(user)}</div>
             </div>
             <div style="padding:10px;background:#f8f9fa;border-radius:6px">
                 <div style="font-size:11px;color:#95a5a6">직분</div>
@@ -8489,13 +8582,13 @@ function saveMyInfo() {
 }
 
 /**
- * v4.4: 머리말에 쓸 소속 표기
+ * v4.5: 머리말에 쓸 소속 표기
  *  담임목사처럼 교회 전체를 보는 사람은 한 부서에 가두지 않는다.
  *  여러 부서를 맡은 교역자는 담당 부서 수를 함께 보여준다.
  */
 function describeUserScope(u) {
     if (!u) return '';
-    const role = ROLE_NAMES[u.role] || u.role;
+    const role = roleTitle(u);
     if (u.role === 'minister') {
         if (u.viewScope === 'all') return `${u.position || role} · 교회 전체`;
         const d = getMinisterDepartments(u);
@@ -8719,7 +8812,7 @@ function renderUserList() {
                         <td><strong>${u.name}</strong>${u.firstLogin ? ' <span style="background:#fff3cd;color:#856404;padding:2px 6px;border-radius:4px;font-size:10px">신규</span>' : ''}</td>
                         <td style="font-size:11px">${u.email}</td>
                         <td style="font-size:12px">${getDepartmentName(u.department)}</td>
-                        <td><span class="notification-item-type">${ROLE_NAMES[u.role]}</span></td>
+                        <td><span class="notification-item-type">${roleTitle(u)}</span></td>
                         <td style="font-size:12px">${u.position || '-'}</td>
                         <td style="font-size:11px;color:#7f8c8d">${u.phone || '-'}</td>
                         <td>${isActive ? '<span class="log-status success">활성</span>' : '<span class="log-status simulation">비활성</span>'}</td>
@@ -8873,7 +8966,7 @@ async function checkBackendStatus() {
     if (!statusEl) return;
     
     if (API_CONFIG.URL === 'FIREBASE_BACKEND') {
-        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.4)' : '⏳ Firebase 연결 중…';
+        statusEl.innerHTML = window.fbReady ? '✓ Firebase 연결됨 (v4.6)' : '⏳ Firebase 연결 중…';
         statusEl.style.color = window.fbReady ? '#27ae60' : '#f39c12';
         return;
     }
